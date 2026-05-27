@@ -5,7 +5,8 @@ type: experiment
 status: active
 hypothesis: |
   load the public Ctrl-World checkpoint frozen, register a forward hook on UNet mid_block, replay one droid_subset trajectory and produce a finite non-NaN feature_dim-vector on CUDA.
-parents: - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
+parents:
+- '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
 links: []
 github-repo: null
 github-branch: exp/yyeqk7-real-features

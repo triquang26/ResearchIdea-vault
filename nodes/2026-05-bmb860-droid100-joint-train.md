@@ -5,7 +5,8 @@ type: experiment
 status: active
 hypothesis: |
   Joint pixel + RankNet training on droid_subset_100 (1000 steps, alpha=1.0, beta=0.1). WM frozen; head + pixel loss term updated. Track loss decomposition over time.
-parents: - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
+parents:
+- '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
 links: []
 github-repo: null
 github-branch: exp/bmb860-droid100-joint-train

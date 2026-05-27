@@ -5,7 +5,8 @@ type: experiment
 status: active
 hypothesis: |
   Held-out droid_subset_100 trajectories scored by the trained head; report rank accuracy, AUC, mean score gap. Compare directly with Ctrl-World paper Table 3 numbers under matching config (3 cams, num_history=6, num_frames=5).
-parents: - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
+parents:
+- '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
 links: []
 github-repo: null
 github-branch: exp/c06bl7-paper-fair-eval

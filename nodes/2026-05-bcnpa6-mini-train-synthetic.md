@@ -5,7 +5,8 @@ type: experiment
 status: active
 hypothesis: |
   100 SuccessHead optimizer steps on synthetic winner/loser pairs (recorded vs N(0,0.3)-perturbed actions). Gate: rank acc >= 0.85, final loss < initial * 0.5.
-parents: - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
+parents:
+- '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
 links: []
 github-repo: null
 github-branch: exp/bcnpa6-mini-train-synthetic
