@@ -11,6 +11,8 @@ parents:
 links:
 - to: '[[2026-05-yyeqk7-real-features]]'
   relation: extends
+- to: '[[2026-05-bmb860-droid100-joint-train]]'
+  relation: extended-by
 github-repo: null
 github-branch: exp/bcnpa6-mini-train-synthetic
 github-commit: null
