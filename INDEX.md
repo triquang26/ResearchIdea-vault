@@ -5,7 +5,7 @@ Root nodes (no parent) appear here automatically when you run `/exp-new`.
 ## Roots
 
 <!-- ROOTS_START -->
-(none yet)
+- [[2026-05-t17bx1-ranking-wm-ctrlworld]] — ranking-wm-ctrlworld
 <!-- ROOTS_END -->
 
 ## Conventions
