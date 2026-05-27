@@ -8,7 +8,9 @@ hypothesis: 'Tighten the noise distribution (sigma 0.05 to 0.15) and add structu
   '
 parents:
 - '[[2026-05-bmb860-droid100-joint-train]]'
-links: []
+links:
+- to: '[[2026-05-2k2gqs-mixed-perturb-train]]'
+  relation: extended-by
 github-repo: null
 github-branch: exp/4k2rve-harder-negatives
 github-commit: null
