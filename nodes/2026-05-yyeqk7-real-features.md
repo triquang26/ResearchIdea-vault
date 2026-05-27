@@ -11,6 +11,8 @@ parents:
 links:
 - to: '[[2026-05-2poaqe-dry-run-validate]]'
   relation: extends
+- to: '[[2026-05-bcnpa6-mini-train-synthetic]]'
+  relation: extended-by
 github-repo: null
 github-branch: exp/yyeqk7-real-features
 github-commit: null
