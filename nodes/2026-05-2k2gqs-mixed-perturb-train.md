@@ -8,7 +8,9 @@ hypothesis: 'Re-train SuccessHead on pair dataset built from the full Perturbati
   '
 parents:
 - '[[2026-05-4k2rve-harder-negatives]]'
-links: []
+links:
+- to: '[[2026-05-4k2rve-harder-negatives]]'
+  relation: extends
 github-repo: null
 github-branch: exp/2k2gqs-mixed-perturb-train
 github-commit: null
