@@ -2,7 +2,7 @@
 id: c06bl7
 slug: paper-fair-eval
 type: experiment
-status: active
+status: completed
 hypothesis: 'Held-out droid_subset_100 trajectories scored by the trained head; report rank accuracy, AUC, mean score gap. Compare directly with Ctrl-World paper Table 3 numbers under matching config (3 cams, num_history=6, num_frames=5).
 
   '
@@ -16,9 +16,26 @@ github-branch: exp/c06bl7-paper-fair-eval
 github-commit: null
 date-created: 2026-05-28
 date-started: 2026-05-28
-date-completed: null
+date-completed: 2026-05-28
 tags: []
-metrics: {}
+metrics:
+  primary_noise: 0.3
+  primary_rank_acc: 1.0
+  primary_roc_auc: 1.0
+  primary_mean_score_gap: 82.02
+  sweep_acc_sigma01: 1.0
+  sweep_acc_sigma03: 1.0
+  sweep_acc_sigma05: 1.0
+  sweep_gap_sigma01: 26.9
+  sweep_gap_sigma05: 95.4
+  baseline_random_acc: 0.4
+  baseline_winmean_acc: 1.0
+  baseline_cosine_acc: 1.0
+  baseline_winmean_gap: 29.0
+  gap_ratio_head_vs_winmean: 2.83
+  head_param_count: 790017
+  n_pairs: 20
+  verdict: PASS, saturated
 ---
 
 # c06bl7 — paper-fair-eval
@@ -30,16 +47,51 @@ Held-out droid_subset_100 trajectories scored by the trained head; report rank a
 - [[2026-05-t17bx1-ranking-wm-ctrlworld]]
 
 ## Method
-<điền khi /exp-record>
+- `python wm_ranking_pipeline.py --mode paper_eval --n_pairs 20`
+- Held-out: `data/droid_subset_100/annotation/val/99.json` × 20 perturbation realizations per σ
+- 3 Gaussian σ values evaluated: 0.1, 0.3 (matches train), 0.5
+- Same head from droid100_train (`results/droid100_head.pt`)
+- 3 no-learning baselines: random, winner_mean_direction (project onto Δμ), cosine_to_winner_centroid
 
 ## Results
-<điền khi /exp-record>
+### Primary metric (σ=0.3, matches train)
+- rank_accuracy = **1.0000**, ROC-AUC = **1.0000**
+- mean_score_gap = **+82.02**  (s_winner_mean=+43.1, s_loser_mean=-38.9)
+
+### No-learning baselines on the **same** pairs
+| baseline | rank_acc | ROC-AUC | gap |
+|---|---|---|---|
+| random | 0.400 | 0.400 | -0.06 |
+| winner_mean_direction | **1.000** | **1.000** | +29.03 |
+| cosine_to_winner_centroid | **1.000** | **1.000** | +0.17 |
+
+### Calibration sweep
+| σ | head_acc | head_AUC | head_gap |
+|---|---|---|---|
+| 0.1 | 1.000 | 1.000 | +26.91 |
+| 0.3 | 1.000 | 1.000 | +82.02 |
+| 0.5 | 1.000 | 1.000 | +95.41 |
+
+### Reads
+- Head saturates at acc=1.000 across every σ tested.
+- The no-learning `winner_mean_direction` *also* hits 1.000. **The Gaussian-perturbed loser test is trivially solvable by geometry alone.**
+- What the head learns is **margin**: gap_head / gap_winmean ≈ 82/29 ≈ **2.83×**. The MLP sharpens separation but doesn't add classification capability beyond raw features.
+- Score-gap grows monotonically with σ — the WM faithfully tracks how off-manifold the actions are.
 
 ## Plots
 <!-- ![[attachments/loss-curve.png]] -->
 
 ## Conclusion
-<điền khi /exp-record>
+**PASS, but the test is too easy.** Headline rank_acc=1.000 + ROC-AUC=1.000 on held-out val pairs is great for the WM (action-conditioned features cleanly separate demos from Gaussian-noisy rollouts), but uninformative as a discriminator between the trained head and a no-learning baseline.
+
+### Direct comparison to Ctrl-World paper
+- **Same**: WM checkpoint, 3-cam VAE, num_history=6, num_frames=5, action_dim=7, droid_subset_100.
+- **Different**: Paper measures *policy success uplift* via real-robot rollouts (Table 3, +44.7 pp). Our intrinsic-feature metric is an upper bound on what a downstream policy filter can do — and that upper bound is saturated for σ≥0.1 Gaussian.
+
+### Novelty vs paper
+- Paper does **not** measure intrinsic feature separability of demo-vs-perturbed-action rollouts. We do — and the answer is "trivially separable for any Gaussian σ ≥ 0.1".
+- The **+2.83× margin gain** from learning is novel calibration data the paper doesn't report.
+- Promotes the **harder-negatives** child node `4k2rve` (active): find the perturbation regime where the head and the no-learning baseline diverge.
 
 ## Next directions
 - [ ] <Claude Code có thể fill khi /exp-plan>
