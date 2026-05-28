@@ -8,7 +8,9 @@ hypothesis: 'VQ-bottleneck SuccessHead: discretize 1280-dim mid_block features t
   '
 parents:
 - '[[2026-05-r19k1o-counterfactual-listwise-k4]]'
-links: []
+links:
+- to: '[[2026-05-p9kjzu-phase-d-codebook-bayes-and-final-report]]'
+  relation: extends
 github-repo: null
 github-branch: exp/qjsq6f-vq-bottleneck-head
 github-commit: 61e4d6093805dd956665d9f7ce06939a52a3b056

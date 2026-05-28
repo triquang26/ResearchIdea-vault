@@ -8,7 +8,13 @@ hypothesis: 'Phase D: try to outperform held_out_LDA top-1=0.5 by using the VQ c
   '
 parents:
 - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
-links: []
+links:
+- to: '[[2026-05-r19k1o-counterfactual-listwise-k4]]'
+  relation: extends
+- to: '[[2026-05-qjsq6f-vq-bottleneck-head]]'
+  relation: extends
+- to: '[[2026-05-odz6hy-policy-filter-novelty]]'
+  relation: extends
 github-repo: null
 github-branch: exp/p9kjzu-phase-d-codebook-bayes-and-final-report
 github-commit: b5b7577dcfc6d052b208dc75eb499f4f3cf171d5

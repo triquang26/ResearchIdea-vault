@@ -3,11 +3,14 @@ id: odz6hy
 slug: policy-filter-novelty
 type: experiment
 status: idea
-hypothesis: |
-  Use the trained head as a policy filter: given K candidate action sequences, pick the one with highest head score; measure mean head-score uplift vs the recorded demo. Closest analog to paper Table 3 we can do without real-robot rollouts.
+hypothesis: 'Use the trained head as a policy filter: given K candidate action sequences, pick the one with highest head score; measure mean head-score uplift vs the recorded demo. Closest analog to paper Table 3 we can do without real-robot rollouts.
+
+  '
 parents:
 - '[[2026-05-bmb860-droid100-joint-train]]'
-links: []
+links:
+- to: '[[2026-05-p9kjzu-phase-d-codebook-bayes-and-final-report]]'
+  relation: extends
 github-repo: null
 github-branch: null
 github-commit: null

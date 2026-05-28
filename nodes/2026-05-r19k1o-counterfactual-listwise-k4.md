@@ -8,7 +8,9 @@ hypothesis: 'counterfactual K-way listwise ranking: replace pairwise binary task
   '
 parents:
 - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
-links: []
+links:
+- to: '[[2026-05-p9kjzu-phase-d-codebook-bayes-and-final-report]]'
+  relation: extends
 github-repo: null
 github-branch: exp/r19k1o-counterfactual-listwise-k4
 github-commit: c675e0bbae8c70b446ca15e8bca55a629250e2ed
