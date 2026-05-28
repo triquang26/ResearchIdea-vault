@@ -8,7 +8,9 @@ hypothesis: 'E1 reproduction: PSNR/SSIM/LPIPS on droid_subset_100 val matches pa
   '
 parents:
 - '[[2026-05-fzo2ww-phase-e-paper-reproduction]]'
-links: []
+links:
+- to: '[[2026-05-yhjs7y-e2-action-faithfulness-sigma-sweep]]'
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: 4090e4977857059cae4341ef4a503933a776e40c
