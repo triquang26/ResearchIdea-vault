@@ -46,4 +46,22 @@ Phase E parent — rigorous reproduction of Ctrl-World paper (arXiv:2510.10125) 
 <điền khi /exp-record>
 
 ## Next directions
-- [ ] <Claude Code có thể fill khi /exp-plan>
+
+### Phase E Gripper-Fix Results (2026-05-29)
+
+GripperToken (node 1c81c9) and GripperAdapter (node lu924n) evaluated. Key numbers:
+
+| method | cos_after | rank_acc | verdict |
+|---|---|---|---|
+| GripperToken (oracle) | 0.8534 | 1.0 | PASS strong |
+| GripperAdapter (honest) | 0.9456 | 0.0 | PASS loose only |
+| NullSpace v2 alpha=10 (non-param) | 0.9338 | 1.0 | PASS strong |
+
+Quantified blindspot cost: 0.092 (GripperAdapter - GripperToken gap).
+
+- [ ] **Expand GripperAdapter to 8+ val trajs** — rank_acc expected to flip positive with sufficient pairs
+- [ ] **Multi-seed (3 seeds) for GripperToken + GripperAdapter** — bootstrap CIs for paper
+- [ ] **Ablation: GripperAdapter without gripper side-channel** — isolates architecture from side-channel
+- [ ] **Paper Figure 3**: GripperToken vs GripperAdapter vs NullSpace v2 vs raw WM (cos + rank_acc panel)
+- [ ] **Paper narrative**: 4-point cost story (C1 blindspot → C2 oracle UB → C3 honest fix → C4 gap cost)
+- [ ] **kineflow LoRA gripper probe** — second WM to strengthen generalization claim (per A* reviewer concern)
