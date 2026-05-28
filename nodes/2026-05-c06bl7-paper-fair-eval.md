@@ -19,7 +19,10 @@ github-commit: null
 date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
-tags: []
+tags:
+- stale
+- leaked-baseline
+- superseded-by-2mes9a
 metrics:
   primary_noise: 0.3
   primary_rank_acc: 1.0
@@ -38,9 +41,50 @@ metrics:
   head_param_count: 790017
   n_pairs: 20
   verdict: PASS, saturated
+superseded-by: '[[2026-05-2mes9a-fair-baselines-leak-fix]]'
+validity: superseded
 ---
 
 # c06bl7 — paper-fair-eval
+
+> ⚠ **RETRACTION NOTICE (added 2026-05-28).**
+>
+> The headline result of this node — "no-learning baseline matches the trained
+> head (rank_acc=1.0)" — is **superseded** by
+> [[2026-05-2mes9a-fair-baselines-leak-fix]]. The cosine baseline used here
+> (`src/ranking_wm/eval/baselines.py:73-86`) computed its centroid from
+> `fw.mean(dim=0)` on **the same eval batch it scored** — a data leakage bug.
+> With the leak fixed, the baseline collapses to 0.000 on the structured
+> perturbation rows where it previously read 1.000.
+>
+> **What is still valid**:
+> - The TRAINED HEAD's numbers (rank_acc, ROC-AUC, score-gap) — those don't
+>   use the leaky baseline path.
+> - The training-time observations (`droid100_head.pt`, losses, gap=82) — unaffected.
+> - The calibration sweep (σ ∈ {0.1, 0.3, 0.5}) — the head's behavior under
+>   different perturbation scales is genuine.
+>
+> **What is INVALID and must not be cited**:
+> - "Trained head matches no-learning baseline" — false. The fair baseline
+>   was leaky.
+> - "WM features are trivially separable for free" — partially false. They are
+>   for Gaussian noise (saturated for everyone) but *not* for structured
+>   perturbations (see `time_shift_1` / `time_shift_2` rows in 2mes9a).
+> - "No need for a learned head" — false. See 2mes9a for the corrected diagnosis
+>   that the head has an overfitting failure mode (`gripper_flip`) that
+>   ridge-LDA on the same features avoids.
+>
+> The code that produced this report is preserved at git commit `664f288`
+> (`exp/c06bl7-paper-fair-eval`) for reproducibility of the original (buggy)
+> behavior. The corrected analysis lives on commit `c5893a3` of branch
+> `exp/2mes9a-fair-baselines-leak-fix`, which adds
+> `src/ranking_wm/eval/fair_baselines.py` without modifying the original
+> `baselines.py` — additive, non-destructive.
+>
+> Read the original report below for historical context; trust
+> [[2026-05-2mes9a-fair-baselines-leak-fix]] for the current numbers.
+
+---
 
 ## Hypothesis
 Held-out droid_subset_100 trajectories scored by the trained head; report rank accuracy, AUC, mean score gap. Compare directly with Ctrl-World paper Table 3 numbers under matching config (3 cams, num_history=6, num_frames=5).
