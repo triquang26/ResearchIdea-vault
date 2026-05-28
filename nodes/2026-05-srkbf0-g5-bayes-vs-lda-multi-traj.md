@@ -20,6 +20,8 @@ links:
   relation: extends
 - to: '[[2026-05-7733mx-f-multi-traj-precompute]]'
   relation: extends
+- to: '[[2026-05-ypp5nl-math-fix-2-proper-bayes]]'
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: 62be27a
@@ -27,7 +29,8 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n6-pending-n10
+- final-n10
+- supersedes-n6-snapshot
 - multi-traj
 - honest-qualification
 - paper-friendly-framing

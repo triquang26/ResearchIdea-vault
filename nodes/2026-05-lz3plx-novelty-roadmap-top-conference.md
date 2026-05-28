@@ -29,7 +29,19 @@ tags:
 - roadmap
 - novelty
 - top-conference
-metrics: {}
+- wmaudit-committed
+- duongb-full-paper
+metrics:
+  direction_committed: WMAudit-protocol-paper
+  decision_date: '2026-05-28'
+  scope_decision: full-paper-A-tier
+  empirical_wm_count: 1
+  cross_wm_via: adapter-pattern-only
+  external_wm_download: vetoed
+  method_attempts_failed: 2
+  method_attempts_total: 2
+  audit_protocol_probes: 7
+  audit_protocol_axes: 5
 ---
 
 # lz3plx — novelty-roadmap-top-conference

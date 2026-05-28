@@ -67,13 +67,18 @@ tags:
 - paper-draft
 - corl-iclr-prep
 - writeup
+- wmaudit-direction
+- intro-rewrite-pending
 metrics:
   paper_sections: 8
   paper_figures: 6
   bibtex_stubs: 14
-  vault_findings_cited: 11   # phase A + B + C + D + E1 + E2 + E3 + E5 + E9 + E10 + G5
-  todo_markers: 8            # outstanding items in draft (mostly Phase H + final n=10 numbers)
-  files_created: 4
+  vault_findings_cited_old: 11
+  vault_findings_cited_new: 18   # adds 2v7zwm 9xxb8p lydvql ypp5nl jvibfx dkwacy muvo2k vk81dx (audit + n=10 + math fixes + negatives)
+  todo_markers_old: 8
+  todo_markers_remaining: 25     # uncovered by infra audit; bib + paper rewrite
+  intro_draft_written: true
+  intro_draft_path: notes/INTRO_DRAFT.md
 ---
 
 # yaaswf — j-paper-draft-scaffolding
@@ -142,15 +147,27 @@ source of truth. Agent produced 4 files under `paper/`:
 
 ## Results
 
-### TODO markers in draft (8 outstanding items)
-- [ ] Phase H drift-aware filter results (Sec 7)
-- [ ] Final n=10 multi-traj numbers (after Phase F completes)
-- [ ] G1 multi-traj recon PSNR/SSIM/LPIPS table
-- [ ] G3 multi-traj per-chunk PSNR(t) curves with bands
-- [ ] Compute-budget table (J1 — Phase J post-task)
-- [ ] Fig 1 pipeline diagram (manual SVG)
-- [ ] Author names + arxiv link + code repo link
-- [ ] Real-robot future-work discussion (Sec 8 limitations)
+### TODO markers in draft — UPDATED 2026-05-28 after audit
+
+Resolved (data now available):
+- [x] Phase H drift-aware filter results → `jvibfx` documents FAIL; intro reframes as negative
+- [x] Final n=10 multi-traj numbers → all G* re-ran @ n=10 + cluster bootstrap via `lydvql`
+- [x] G1 multi-traj recon table → `muvo2k` (third PSNR 25.81 [24.5, 27.0])
+- [x] G3 multi-traj per-chunk PSNR(t) → `vk81dx` (chunk-2 knee +2.45 dB)
+
+New uncovered (need writing):
+- [ ] Intro REWRITE per `notes/INTRO_DRAFT.md` (this commit)
+- [ ] Phase H' negative result section (`dkwacy`)
+- [ ] Math fix #1 — cos null floor (`9xxb8p`) → Table 1 in §4
+- [ ] Math fix #2 — proper Bayes naming (`ypp5nl`) → §6 footnote
+- [ ] Math fix #3 — cluster bootstrap (`lydvql`) → §3 methodology
+- [ ] "Barrier" → "knee" rename throughout §5
+- [ ] WMAdapter interface description → §3
+- [ ] `paper/refs.bib` from scratch (25 cite{} keys unresolved)
+- [ ] Compute-budget table (J1 — Phase J)
+- [ ] Fig 1 pipeline diagram + leaderboard scaffolding
+- [ ] Author + arxiv + code links (after de-anon)
+- [ ] Real-robot future-work + cross-WM future-work discussion
 
 ### Honest framing established in draft
 - Codebook-Bayes is presented as **OOD rejector** (strict 0.2, favor-winner

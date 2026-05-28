@@ -24,10 +24,10 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n6-pending-n10
+- final-n10
 - multi-traj
-- sample-bound
-- preliminary-fail
+- cross-traj-fail
+- supersedes-n6-snapshot
 - cross-traj-generalization-fail
 metrics:
   N: 177

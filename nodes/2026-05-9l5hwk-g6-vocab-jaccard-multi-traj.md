@@ -24,9 +24,10 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n6-pending-n10
+- final-n10
 - multi-traj
 - vocabulary-disentanglement
+- supersedes-n6-snapshot
 metrics:
   n_trajectories: 6
   n_perturbation_types: 8
