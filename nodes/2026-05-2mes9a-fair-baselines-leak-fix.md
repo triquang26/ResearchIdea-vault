@@ -8,7 +8,9 @@ hypothesis: 'fair-baselines: fix data leak in cosine_to_winner_centroid, audit i
   '
 parents:
 - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
-links: []
+links:
+- to: '[[2026-05-c06bl7-paper-fair-eval]]'
+  relation: contradicts
 github-repo: null
 github-branch: exp/2mes9a-fair-baselines-leak-fix
 github-commit: c5893a314d73be1abee0faa59b80cc87b4d26715

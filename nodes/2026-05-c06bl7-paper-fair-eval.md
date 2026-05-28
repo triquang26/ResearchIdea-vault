@@ -11,6 +11,8 @@ parents:
 links:
 - to: '[[2026-05-bmb860-droid100-joint-train]]'
   relation: extends
+- to: '[[2026-05-2mes9a-fair-baselines-leak-fix]]'
+  relation: contradicts
 github-repo: null
 github-branch: exp/c06bl7-paper-fair-eval
 github-commit: null
