@@ -14,17 +14,48 @@ parents:
 - '[[2026-05-t17bx1-ranking-wm-ctrlworld]]'
 - '[[2026-05-lz3plx-novelty-roadmap-top-conference]]'
 links:
+# Roadmap parent (also direct parent)
 - to: '[[2026-05-lz3plx-novelty-roadmap-top-conference]]'
   relation: extends
-- to: '[[2026-05-p9kjzu-phase-d-codebook-bayes-and-final-report]]'
+# Section 3 — Setup (multi-traj split + Phase F data source)
+- to: '[[2026-05-7733mx-f-multi-traj-precompute]]'
   relation: extends
-- to: '[[2026-05-srkbf0-g5-bayes-vs-lda-multi-traj]]'
+# Section 3 — E1 reproduction (PSNR/SSIM/LPIPS reference)
+- to: '[[2026-05-odd71s-e1-reconstruction-psnr-ssim]]'
+  relation: extends
+# Section 4 — Action faithfulness probes
+- to: '[[2026-05-yhjs7y-e2-action-faithfulness-sigma-sweep]]'
   relation: extends
 - to: '[[2026-05-z2iwzd-e5-per-axis-faithfulness-gripper-blind]]'
   relation: extends
+- to: '[[2026-05-tg6ht9-g2-sigma-bands-multi-traj]]'
+  relation: extends
+- to: '[[2026-05-hol0of-g4-per-axis-bands-multi-traj]]'
+  relation: extends
+# Section 5 — Horizon analysis
 - to: '[[2026-05-tj5nrh-e3-long-horizon-rollout-drift]]'
   relation: extends
+# Section 6 — Codebook structure & filter recipes
+- to: '[[2026-05-r19k1o-counterfactual-listwise-k4]]'
+  relation: extends
+- to: '[[2026-05-qjsq6f-vq-bottleneck-head]]'
+  relation: extends
+- to: '[[2026-05-p9kjzu-phase-d-codebook-bayes-and-final-report]]'
+  relation: extends
+- to: '[[2026-05-f5l0ne-e9-strict-argmax-honest-readhead]]'
+  relation: extends
 - to: '[[2026-05-675dcb-e10-perturbation-confusion-disentangled-vocab]]'
+  relation: extends
+- to: '[[2026-05-zpm1yz-e11-code-to-pert-linear-probe]]'
+  relation: extends
+- to: '[[2026-05-srkbf0-g5-bayes-vs-lda-multi-traj]]'
+  relation: extends
+- to: '[[2026-05-9l5hwk-g6-vocab-jaccard-multi-traj]]'
+  relation: extends
+- to: '[[2026-05-r9wmr4-g7-probe-multi-traj]]'
+  relation: extends
+# Section 8 — Leak audit & methodology
+- to: '[[2026-05-2mes9a-fair-baselines-leak-fix]]'
   relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
@@ -55,6 +86,27 @@ to either a not-yet-run experiment or an n=10 multi-traj re-eval.
 ## Parents
 - [[2026-05-t17bx1-ranking-wm-ctrlworld]]
 - [[2026-05-lz3plx-novelty-roadmap-top-conference]]
+
+## Section → Source-Node Mapping
+
+The paper draft is a *meta* node — each section builds on specific
+upstream experiment nodes. Reviewers/readers can traverse the DAG from
+this node to find concrete evidence for every claim.
+
+| Paper section | Source vault nodes | What's cited |
+|---|---|---|
+| **Sec 1 Intro** | (overarching narrative) | C1–C5 contribution map |
+| **Sec 2 Related work** | — | external (Ctrl-World, VQ-VAE, IB, RankNet, MBPO) |
+| **Sec 3 Setup** | `7733mx` (Phase F precompute), `odd71s` (E1 reproduction confirms checkpoint quality) | val-fold split methodology, paper-comparable PSNR baseline |
+| **Sec 4 Faithfulness** | `yhjs7y` (E2 σ-curve), `z2iwzd` (E5 per-axis xyz-dom/gripper-blind), `tg6ht9` (G2 multi-traj σ bands), `hol0of` (G4 multi-traj per-axis bands) | quantitative σ-curve, gripper-blind cos=0.998, multi-traj CI |
+| **Sec 5 Horizon** | `tj5nrh` (E3 chunk-2 barrier + view-asymmetric collapse) + G3 (TBD) | −4.6 dB cliff at chunk_idx=2; wrist 13.5 dB plateau |
+| **Sec 6 Codebook & filter** | `r19k1o` (B K-way), `qjsq6f` (C VQ), `p9kjzu` (D codebook-Bayes), `f5l0ne` (E9 strict-argmax), `675dcb` (E10 disentangled vocab), `zpm1yz` (E11 probe), `srkbf0` (G5 LDA-vs-Bayes), `9l5hwk` (G6 multi-traj Jaccard), `r9wmr4` (G7 multi-traj probe) | I(c;y)=0.408 nats, Jaccard 0.030, top-1 1.0/0.2, LDA-vs-Bayes complementarity |
+| **Sec 7 Drift-aware** | (Phase H — TBD) | drift-aware filter vs uniform |
+| **Sec 8 Leak audit** | `2mes9a` (Phase A leak audit, contradicts `c06bl7`) | 3-layer retraction discipline |
+
+Every `extends` link in this node's frontmatter matches a row in the
+table above. To verify in graph view: `/exp-traverse --from=yaaswf
+--direction=neighborhood` shows all source nodes reachable in 1 hop.
 
 ## Method
 
