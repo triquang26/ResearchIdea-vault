@@ -11,6 +11,8 @@ parents:
 links:
 - to: '[[2026-05-yhjs7y-e2-action-faithfulness-sigma-sweep]]'
   relation: extends
+- to: '[[2026-05-tj5nrh-e3-long-horizon-rollout-drift]]'
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: 4090e4977857059cae4341ef4a503933a776e40c
