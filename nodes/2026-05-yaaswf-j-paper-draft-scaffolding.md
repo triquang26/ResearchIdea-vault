@@ -72,11 +72,22 @@ tags:
 metrics:
   paper_sections: 8
   paper_figures: 6
-  bibtex_stubs: 14
+  bibtex_stubs: 8                # updated 2026-05-29: 8 TODO full-cite entries in refs.bib
   vault_findings_cited_old: 11
   vault_findings_cited_new: 18   # adds 2v7zwm 9xxb8p lydvql ypp5nl jvibfx dkwacy muvo2k vk81dx (audit + n=10 + math fixes + negatives)
   todo_markers_old: 8
-  todo_markers_remaining: 25     # uncovered by infra audit; bib + paper rewrite
+  todo_markers_remaining: 12     # updated 2026-05-29 after A* review: main text todos (acknowledgments, cross-wm, URL, figures, 4 related-work stubs, 2 method stubs)
+  sections_written: 5            # Sec 3 Setup, Sec 4 Faithfulness, Sec 5 Horizon, Sec 6 GDA, Sec 7 Negatives
+  sections_stub_only: 3          # Sec 1 Intro, Sec 2 Related Work, Sec 8 Leak Audit (partial)
+  cv5_rank_acc: 1.0000           # 5-fold CV rank_acc = 1.000 all folds
+  cv5_mean_cos_after: 0.9366     # mean cos_after = 0.9366 ± 0.0058
+  cv5_ci_lo: 0.9293
+  cv5_ci_hi: 0.9436
+  phase_h_strict_top1_drift_aware: 0.100   # FAIL, baseline 0.300
+  phase_h_prime_stratified_acc: 0.726       # FAIL: leave-one-traj 0.503 < 0.60
+  a_star_review_done: true
+  a_star_corl_verdict: "WEAK ACCEPT (6/10 with cuts)"
+  a_star_iclr_verdict: "REJECT — single WM, stubs, filter top-1 near chance"
   intro_draft_written: true
   intro_draft_path: notes/INTRO_DRAFT.md
 ---
@@ -178,9 +189,12 @@ New uncovered (need writing):
   (Sec 8) — methodological contribution.
 
 ## Conclusion
-Paper draft scaffolding ready. Next: fill in Phase H results (when H1+H2
-complete) and finalize n=10 numbers (after Phase F completes). Node stays
-active until the paper draft is fully populated.
+Paper draft scaffolding complete for Sections 3-7. Sections 1, 2, 8 are
+partial stubs. A* adversarial review (2026-05-29) verdict: WEAK ACCEPT
+for CoRL 2026 workshop with cuts; REJECT for ICLR 2027 main (single WM,
+bibliography stubs, filter strict top-1 near random). Path to ICLR main:
+second WM (SVD base, 3-5 days) + formalized protocol table (1 day) +
+bibliography stubs (4-6h). See node pubroad for full publish roadmap.
 
 ## Plots
 <!-- N/A — this node is documentation-prep, not an experiment -->
@@ -194,8 +208,25 @@ active until the paper draft is fully populated.
   or t-SNE plot wired up yet.
 
 ## Next directions
-- [ ] After Phase F=10/10 and G/H complete: replace all TODO markers
-- [ ] Generate the 6 figures via `paper/figures/regen.sh` (to be written)
-- [ ] Wire up the 4 interactive demos in `paper/page/index.html`
-- [ ] Final pass on related work (paper still needs Cambrian, Dreamer4 cites)
-- [ ] Compile main.tex and verify all `\cite` resolve
+
+### P0 — Blocking for any submission
+- [ ] Fill 8 bibliography stubs in `paper/refs.bib` (4-6h)
+- [ ] Reframe binary rank_acc vs K=4 policy selection in abstract + Sec 6 (1-2 days)
+
+### P1 — CoRL workshop ready
+- [ ] Add Algorithm box + 7-probe table (protocol formalization, 1 day)
+- [ ] Cut Sec 7 to Phase H only (cut Phase H' and contrastive projector paragraph)
+- [ ] Cut full 5-fold CV table to aggregate row only
+- [ ] Reduce Related Work to 6 lines
+- [ ] Title revision (see node pubroad for 3 options)
+- [ ] Generate Fig 1 pipeline diagram
+
+### P2 — ICLR main
+- [ ] Second WM: SVD base via WMAdapter ABC (3-5 days, see node ed645b)
+- [ ] Per-layer probe of Ctrl-World U-Net (2-3 days)
+- [ ] pip install wmfilter-audit functional package (2-3 days)
+
+### Tracking
+- [ ] All figures via `paper/figures/regen.sh` (to be written)
+- [ ] Wire up 4 interactive demos in `paper/page/index.html`
+- [ ] Compile `main.tex` verify all `\cite` resolve
