@@ -2,7 +2,7 @@
 id: lz3plx
 slug: novelty-roadmap-top-conference
 type: idea
-status: idea
+status: active
 hypothesis: |
   Compose Phase D (codebook-Bayes) + E2 (action-faithfulness curve) + E3
   (chunk-2 barrier + view-asymmetric collapse) into a coherent
@@ -23,7 +23,7 @@ github-repo: null
 github-branch: null
 github-commit: null
 date-created: 2026-05-28
-date-started: null
+date-started: 2026-05-28
 date-completed: null
 tags:
 - roadmap
