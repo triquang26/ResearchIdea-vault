@@ -24,24 +24,29 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n3-pending-n10
+- preliminary-n6-pending-n10
 - multi-traj
 - sample-bound
 - preliminary-fail
+- cross-traj-generalization-fail
 metrics:
-  N: 84
+  N: 177
   n_classes: 11
-  n_trajectories: 3
-  acc_mean: 0.2721
-  acc_std: 0.1193
-  macro_f1_mean: 0.2015
-  macro_f1_std: 0.1030
-  random_baseline: 0.0909
-  majority_baseline: 0.1071
-  e11_single_traj_reference: 0.3643
+  n_trajectories: 6
+  acc_mean: 0.2597
+  acc_std: 0.0509
+  macro_f1_mean: 0.2387
+  macro_f1_std: 0.0345
+  acc_leave_one_traj_mean: 0.1619
+  acc_leave_one_traj_std: 0.0761
+  macro_f1_leave_one_traj_mean: 0.1056
+  macro_f1_leave_one_traj_std: 0.0924
+  random_baseline: 0.091
+  majority_baseline: 0.102
+  e11_single_traj_reference: 0.364
   pre_registered_threshold_acc: 0.6
   preregistered_verdict: FAIL
-  failure_reason: sample-bound (n=84, will retry at ~n=280 with F=10/10)
+  failure_reason: sample-bound + cross-traj-generalization-fail (stratified 0.26, leave-one-traj 0.16)
 ---
 
 # r9wmr4 — g7-probe-multi-traj
@@ -110,6 +115,58 @@ Total N = 84, n_classes = 11.
 exceeds both random (0.091) and majority (0.107) baselines by a large
 margin — i.e., the codebook code IDs DO carry signal about perturbation
 type — but does not approach the 0.60 cutoff.
+
+### n=6 update (2026-05-28)
+
+Phase F precompute reached 6/10 trajectories (3, 13, 14, 17, 28, 31). Re-ran
+`g7_probe_bands.py`. N grew from 84 → 177 (more than 2×). This run also
+adds a **leave-one-trajectory-out 5-fold CV** alongside the stratified
+5-fold, which is the more honest test of whether the code → perturbation-
+type mapping generalizes across demos.
+
+| split                     | acc μ ± σ        | macro-F1 μ ± σ   |
+|---------------------------|------------------|------------------|
+| Stratified 5-fold         | 0.2597 ± 0.0509  | 0.2387 ± 0.0345  |
+| **Leave-one-traj 5-fold** | **0.1619 ± 0.0761** | **0.1056 ± 0.0924** |
+
+#### Baselines (unchanged)
+
+| baseline                   | accuracy |
+|----------------------------|----------|
+| uniform random             | 0.091    |
+| majority class             | 0.102    |
+| E11 single-traj reference  | 0.364    |
+| G7 n=3 (stratified)        | 0.272    |
+| **G7 n=6 stratified**      | **0.260** |
+| **G7 n=6 leave-one-traj**  | **0.162** |
+| pre-registered threshold   | 0.60     |
+
+**NEW finding — cross-trajectory generalization fails:**
+
+The stratified-5-fold accuracy (0.260) and leave-one-traj 5-fold accuracy
+(0.162) are quite different. Stratified-5-fold lets the probe see samples
+from every trajectory in both train and test folds; leave-one-traj holds
+out an entire trajectory each fold. The 0.260 → 0.162 collapse means
+**the probe is mostly memorizing per-trajectory feature offsets**, not a
+generalizable code → perturbation-type mapping. Leave-one-traj 0.162 is
+only ~1.8× above the random baseline (0.091) and barely above majority
+(0.102), with σ=0.076 implying some folds are essentially at chance.
+
+This is a stronger, more honest negative result than the n=3 reading:
+**the codebook does not carry trajectory-invariant perturbation-type
+information that a linear probe can recover**. It carries within-traj
+signal (which stratified CV picks up) that does not transfer.
+
+**CI tightening**: stratified σ shrank 0.119 → 0.051 — the n=3 high
+variance was sample-noise, not a sign of a higher-accuracy regime hiding
+underneath.
+
+**Verdict (n=6): FAIL — unchanged from n=3 against the 0.60 threshold**,
+but the failure mode is now better-characterized. n=3 framed it as
+sample-bound; n=6 with leave-one-traj reveals it is also a
+**cross-trajectory-generalization failure**. Both factors are real; the
+sample-boundness will resolve at n=10, the cross-traj failure likely will
+not.
 
 ## Honest caveats — this is preliminary and sample-bound
 

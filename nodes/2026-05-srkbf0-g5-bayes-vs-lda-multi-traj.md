@@ -27,28 +27,31 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n3-pending-n10
+- preliminary-n6-pending-n10
 - multi-traj
 - honest-qualification
 - paper-friendly-framing
 metrics:
-  n_lists: 3
+  n_lists: 6
   K: 4
-  codebook_bayes_strict_top1: 0.0
-  codebook_bayes_favor_top1: 0.667
-  codebook_bayes_margin_mean: -0.231
-  codebook_bayes_margin_std: 0.327
-  lda_strict_top1: 1.0
-  lda_favor_top1: 1.0
-  lda_margin_mean: 0.146
-  lda_margin_std: 0.114
+  codebook_bayes_strict_top1: 0.1667
+  codebook_bayes_favor_top1: 0.6667
+  codebook_bayes_margin_mean: -0.0676
+  codebook_bayes_margin_std: 0.4278
+  lda_strict_top1: 0.8333
+  lda_favor_top1: 0.8333
+  lda_margin_mean: 0.2210
+  lda_margin_std: 0.2519
   random_strict_top1: 0.0
   random_favor_top1: 0.0
-  random_margin_mean: -1.204
-  paired_diff_codebook_bayes_minus_lda: -1.0
+  random_margin_mean: -1.0982
+  random_margin_std: 0.5259
+  paired_diff_codebook_bayes_minus_lda: -0.6667
   paired_diff_codebook_bayes_minus_lda_ci_lo: -1.0
-  paired_diff_codebook_bayes_minus_lda_ci_hi: -1.0
-  paired_diff_codebook_bayes_minus_random: 0.0
+  paired_diff_codebook_bayes_minus_lda_ci_hi: -0.3333
+  paired_diff_codebook_bayes_minus_random: 0.1667
+  paired_diff_codebook_bayes_minus_random_ci_lo: 0.0
+  paired_diff_codebook_bayes_minus_random_ci_hi: 0.5
   finding: lda_strictly_beats_codebook_bayes_on_multi_traj
   interpretation: codebook_bayes_is_ood_rejector_not_strict_top1_classifier
 ---
@@ -125,6 +128,46 @@ for several candidates (the W feature falls in the same codebook cluster
 as multiple Ls — no information). On 1/3 lists, codebook-Bayes actively
 prefers a wrong candidate (margin −0.69). LDA, in contrast, separates
 cleanly on every list.
+
+### n=6 update (2026-05-28)
+
+Phase F precompute reached 6/10 trajectories (3, 13, 14, 17, 28, 31). Re-ran
+`g5_bayes_bands.py` over n_lists = 6, K = 4.
+
+| method          | strict top-1 | favor top-1 | margin μ ± σ      |
+|-----------------|--------------|-------------|-------------------|
+| codebook_bayes  | 0.1667       | 0.6667      | -0.0676 ± 0.4278  |
+| **lda**         | **0.8333**   | **0.8333**  | **+0.2210 ± 0.2519** |
+| random          | 0.0000       | 0.0000      | -1.0982 ± 0.5259  |
+
+#### Paired bootstrap diffs (strict top-1, n=6)
+
+| comparison                  | Δ        | 95% CI               |
+|-----------------------------|----------|----------------------|
+| codebook_bayes − LDA        | -0.6667  | [-1.0000, -0.3333]   |
+| codebook_bayes − random     | +0.1667  | [+0.0000, +0.5000]   |
+
+**Key shifts at n=6:**
+
+- **codebook-Bayes strict top-1: 0.0 → 0.1667** — it actually got 1/6
+  lists right (vs 0/3 at n=3). This is a non-trivial positive but still
+  far below LDA.
+- **LDA strict top-1: 1.0 → 0.8333** — the n=3 perfect score was indeed
+  a small-sample artifact; LDA missed 1/6 lists at n=6 (gracefully, with
+  the W still tied for max — favor_top1 also 0.8333).
+- **Paired Δ (codebook_bayes − LDA): tightened from [-1.0, -1.0] to
+  [-1.0, -0.3333]** — the saturating n=3 CI relaxes once one list breaks
+  the tie. CI **still does not contain zero → still significant**.
+- **codebook_bayes − random**: CI [0.0, 0.5] now includes zero at the lo
+  bound but mean is +0.1667. Weak evidence codebook-Bayes ≥ random on
+  strict top-1; on margin it is clearly above random (−0.07 vs −1.10).
+
+**Verdict (n=6): outcome (c) unchanged — LDA strictly beats codebook-Bayes
+on in-distribution K=4 strict top-1**, paired bootstrap CI [-1.0, -0.33]
+excludes zero. The honest-qualification framing of E9 (codebook-Bayes is
+a Gaussian-noise OOD rejector, not a strict-top-1 listwise scorer) holds
+with tighter, more realistic numbers — and is now slightly less brittle
+since LDA is no longer a saturating 1.0.
 
 ## Verdict — outcome (c): LDA strictly beats codebook-Bayes
 

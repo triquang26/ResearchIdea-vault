@@ -24,19 +24,22 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n3-pending-n10
+- preliminary-n6-pending-n10
 - multi-traj
 - vocabulary-disentanglement
 metrics:
-  n_trajectories: 3
+  n_trajectories: 6
   n_perturbation_types: 8
-  overall_off_diag_jaccard_mean: 0.0817
-  overall_off_diag_jaccard_std: 0.0854
+  overall_off_diag_jaccard_mean: 0.0681
+  overall_off_diag_jaccard_std: 0.0612
   e10_single_traj_reference: 0.030
   pre_registered_threshold: 0.10
   per_traj_off_diag_traj_3: 0.2024
   per_traj_off_diag_traj_13: 0.0179
-  per_traj_off_diag_traj_14: 0.0250
+  per_traj_off_diag_traj_14: 0.0488
+  per_traj_off_diag_traj_17: 0.0506
+  per_traj_off_diag_traj_28: 0.0357
+  per_traj_off_diag_traj_31: 0.0533
   preregistered_verdict: PASS
 ---
 
@@ -101,6 +104,47 @@ across trajectories.
 | 13      | 0.0179                 |
 | 14      | 0.0250                 |
 | 3       | 0.2024                 |
+
+### n=6 update (2026-05-28)
+
+Phase F precompute reached 6/10 trajectories (3, 13, 14, 17, 28, 31). Re-ran
+`g6_vocab_bands.py`.
+
+#### Mean Jaccard matrix (averaged across 6 trajectories)
+
+|                       | demo | g_0.10 | g_0.30 | swap_xy | grip_flip | off_xy | tshift_1 | tshift_2 |
+|-----------------------|------|--------|--------|---------|-----------|--------|----------|----------|
+| demo                  | 1.000 | 0.000 | 0.083  | 0.056   | 0.306     | 0.200  | 0.000    | 0.000    |
+| gauss_0.10            | 0.000 | 1.000 | 0.097  | 0.000   | 0.000     | 0.000  | 0.000    | 0.000    |
+| gauss_0.30            | 0.083 | 0.097 | 1.000  | 0.000   | 0.056     | 0.100  | 0.000    | 0.000    |
+| struct_axis_swap_xy   | 0.056 | 0.000 | 0.000  | 1.000   | 0.075     | 0.000  | 0.207    | 0.167    |
+| struct_gripper_flip   | 0.306 | 0.000 | 0.056  | 0.075   | 1.000     | 0.100  | 0.100    | 0.000    |
+| struct_offset_xy      | 0.200 | 0.000 | 0.100  | 0.000   | 0.100     | 1.000  | 0.050    | 0.000    |
+| struct_time_shift_1   | 0.000 | 0.000 | 0.000  | 0.207   | 0.100     | 0.050  | 1.000    | 0.367    |
+| struct_time_shift_2   | 0.000 | 0.000 | 0.000  | 0.167   | 0.000     | 0.000  | 0.367    | 1.000    |
+
+- **mean off-diagonal Jaccard**: **0.0681 ± 0.0612** (vs n=3: 0.0817 ± 0.0854)
+
+#### Per-trajectory off-diag (n=6)
+
+| traj_id | mean off-diag Jaccard |
+|---------|------------------------|
+| 13      | 0.0179                 |
+| 14      | 0.0488                 |
+| 17      | 0.0506                 |
+| 28      | 0.0357                 |
+| 3       | 0.2024                 |
+| 31      | 0.0533                 |
+
+**CI tightening / mean shift**: overall mean dropped 0.0817 → 0.0681 (now
+~32% below the 0.10 threshold instead of ~18%), and the standard deviation
+shrank 0.0854 → 0.0612 — i.e. traj 3 is more clearly the outlier as we
+add 3 more "clean" trajs (17 / 28 / 31 are all in 0.035–0.053). The
+disentanglement signature is more robust at n=6.
+
+**Verdict (n=6): PASS — unchanged from n=3.** 0.0681 < 0.10 threshold.
+Disentangled-vocabulary claim from E10 reproduces with a clearer margin
+across 6 trajectories.
 
 ## Verdict
 

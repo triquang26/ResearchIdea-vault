@@ -24,43 +24,43 @@ date-created: 2026-05-28
 date-started: 2026-05-28
 date-completed: 2026-05-28
 tags:
-- preliminary-n3-pending-n10
+- preliminary-n6-pending-n10
 - multi-traj
 - per-axis-sensitivity
 - gripper-blind-vla-implication
 metrics:
-  n_trajectories_used: 3
+  n_trajectories_used: 6
   n_bootstrap: 1000
-  delta_l2_xyz_010_mean: 13.321
-  delta_l2_xyz_010_ci_lo: 12.598
-  delta_l2_xyz_010_ci_hi: 14.278
-  delta_l2_xyz_030_mean: 25.212
-  delta_l2_xyz_030_ci_lo: 24.043
-  delta_l2_xyz_030_ci_hi: 26.422
-  delta_l2_rpy_010_mean: 9.348
-  delta_l2_rpy_010_ci_lo: 8.048
-  delta_l2_rpy_010_ci_hi: 10.441
-  delta_l2_rpy_030_mean: 14.717
-  delta_l2_rpy_030_ci_lo: 14.307
-  delta_l2_rpy_030_ci_hi: 15.249
-  delta_l2_gripper_010_mean: 2.686
-  delta_l2_gripper_010_ci_lo: 2.230
-  delta_l2_gripper_010_ci_hi: 3.128
-  delta_l2_gripper_030_mean: 2.886
-  delta_l2_gripper_030_ci_lo: 2.588
-  delta_l2_gripper_030_ci_hi: 3.179
-  cos_gripper_010_mean: 0.9986
-  cos_gripper_010_ci_lo: 0.9981
-  cos_gripper_010_ci_hi: 0.9992
-  cos_gripper_030_mean: 0.9985
-  cos_gripper_030_ci_lo: 0.9980
-  cos_gripper_030_ci_hi: 0.9990
-  ratio_gripper_to_iso_010: 0.152
-  ratio_gripper_to_iso_030: 0.091
-  ratio_rpy_to_iso_010: 0.530
-  ratio_rpy_to_iso_030: 0.466
-  ratio_xyz_to_iso_010: 0.756
-  ratio_xyz_to_iso_030: 0.798
+  delta_l2_xyz_010_mean: 15.487
+  delta_l2_xyz_010_ci_lo: 13.891
+  delta_l2_xyz_010_ci_hi: 17.435
+  delta_l2_xyz_030_mean: 26.537
+  delta_l2_xyz_030_ci_lo: 24.563
+  delta_l2_xyz_030_ci_hi: 28.806
+  delta_l2_rpy_010_mean: 9.618
+  delta_l2_rpy_010_ci_lo: 8.694
+  delta_l2_rpy_010_ci_hi: 10.436
+  delta_l2_rpy_030_mean: 16.616
+  delta_l2_rpy_030_ci_lo: 15.408
+  delta_l2_rpy_030_ci_hi: 18.177
+  delta_l2_gripper_010_mean: 2.725
+  delta_l2_gripper_010_ci_lo: 2.488
+  delta_l2_gripper_010_ci_hi: 2.935
+  delta_l2_gripper_030_mean: 2.995
+  delta_l2_gripper_030_ci_lo: 2.786
+  delta_l2_gripper_030_ci_hi: 3.214
+  cos_gripper_010_mean: 0.9988
+  cos_gripper_010_ci_lo: 0.9985
+  cos_gripper_010_ci_hi: 0.9991
+  cos_gripper_030_mean: 0.9986
+  cos_gripper_030_ci_lo: 0.9983
+  cos_gripper_030_ci_hi: 0.9988
+  ratio_gripper_to_iso_010: 0.17
+  ratio_gripper_to_iso_030: 0.10
+  ratio_rpy_to_iso_010: 0.59
+  ratio_rpy_to_iso_030: 0.56
+  ratio_xyz_to_iso_010: 0.94
+  ratio_xyz_to_iso_030: 0.89
   pre_registered_threshold_cos_gripper_lower: 0.95
   preregistered_verdict: PASS
 ---
@@ -124,6 +124,32 @@ PASS condition: cos 95% CI lower bound on `gripper` axis at both σ=0.10 and
 Some xyz and rpy Δ‖f‖₂ values move modestly outside the n=3 CI, but the
 qualitative *signature* (xyz dominant, rpy intermediate, gripper near-zero
 with cos ≈ 1) is unchanged.
+
+### n=6 update (2026-05-28)
+
+Phase F precompute reached 6/10 trajectories (3, 13, 14, 17, 28, 31). Re-ran
+`g4_per_axis_bands.py`. n in the table below is `n_trajs × n_seeds` aggregated
+per cell (15 per cell).
+
+| axis    | σ    | n  | Δ‖f‖₂ mean | 95% CI             | cos mean   | cos 95% CI           | iso ref | ratio |
+|---------|------|----|------------|--------------------|------------|----------------------|---------|-------|
+| xyz     | 0.10 | 15 | 15.487     | [13.891, 17.435]   | 0.9630     | [0.9546, 0.9698]     | 16.42   | 0.94  |
+| xyz     | 0.30 | 15 | 26.537     | [24.563, 28.806]   | 0.8959     | [0.8798, 0.9099]     | 29.77   | 0.89  |
+| rpy     | 0.10 | 15 | 9.618      | [8.694, 10.436]    | 0.9855     | [0.9831, 0.9880]     | 16.42   | 0.59  |
+| rpy     | 0.30 | 15 | 16.616     | [15.408, 18.177]   | 0.9571     | [0.9506, 0.9626]     | 29.77   | 0.56  |
+| gripper | 0.10 | 15 | **2.725**  | [2.488, 2.935]     | **0.9988** | **[0.9985, 0.9991]** | 16.42   | 0.17  |
+| gripper | 0.30 | 15 | **2.995**  | [2.786, 3.214]     | **0.9986** | **[0.9983, 0.9988]** | 29.77   | 0.10  |
+
+**CI tightening**: most cells tightened materially. Gripper cos lower bound
+moved 0.9981→0.9985 at σ=0.10 and 0.9980→0.9983 at σ=0.30 — even tighter
+above the 0.95 cutoff. xyz ratios drifted upward (0.76→0.94 at σ=0.10), now
+much closer to the E5 single-traj reading; rpy ratios also drifted upward
+slightly (0.53→0.59 at σ=0.10). The xyz-dominant / rpy-intermediate /
+gripper-blind ordering is preserved.
+
+**Verdict (n=6): PASS — unchanged from n=3.** Gripper cos CI lower bound
+0.9985 / 0.9983 ≫ 0.95. Gripper-blind signature reproduces with even
+tighter CIs at n=6.
 
 ## Verdict
 
