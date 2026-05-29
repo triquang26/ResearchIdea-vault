@@ -23,7 +23,8 @@ date-started: 2026-05-29
 date-completed: null
 tags: [gripper, confound, scoping, blindness]
 metrics:
-  n_active_trajs_total: 10
+  n_active_trajs_total: 9
+  excluded_traj54: window-mismatch (grasp outside 4-chunk window)
   n_inactive_excluded: 89
   cos_active_n4: 0.99869
   cos_traj31_full_reversal: 0.99842
@@ -50,6 +51,9 @@ trajs not yet cached (63, 95, 36, 26, 55, 54) via scripts/f1d_active_gripper.py
 - INACTIVE (n=26, gripper≈0): cos = 0.99927 (trivially identical — no-op flip)
 - Dataset ceiling for gripper evidence: **10 active trajs** (only 10/99 move the
   gripper in-window).
+
+## Traj-54 window-mismatch finding (2026-05-29)
+Traj 54 was included in the active set (pert_mag=1.17>0.5) but its gripper grasp event happens at frames 17-42, OUTSIDE the 4-chunk window (frames 0-16). Within the window: mean_g=0.029, transitions=0, max|Δnorm|=0.782. This makes it a no-op flip in practice. The true confound-free active set is **n=9** (excluding 54). See results/traj54_investigation.json.
 
 ## Conclusion
 Gripper blindness is **REAL and dramatic on active trajs** (a full grasp↔release
