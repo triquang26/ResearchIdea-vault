@@ -12,6 +12,8 @@ parents:
 links:
 - to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
   relation: extends
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: contradicts
 metrics:
   baseline_cos: 0.9988
   v2_rank_acc: 1.0

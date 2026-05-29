@@ -10,7 +10,9 @@ hypothesis: |
   the mechanistic bottleneck where gripper conditioning is lost.
 parents:
 - "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
-links: []
+links:
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: extends
 github-repo: null
 github-branch: null
 github-commit: null

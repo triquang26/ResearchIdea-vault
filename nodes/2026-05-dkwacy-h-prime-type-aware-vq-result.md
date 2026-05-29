@@ -24,6 +24,8 @@ links:
   relation: extends
 - to: '[[2026-05-7733mx-f-multi-traj-precompute]]'
   relation: extends
+- to: '[[2026-05-cosxwm-cosmos-cross-wm-gripper-probe]]'
+  relation: contradicts
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: 5968763

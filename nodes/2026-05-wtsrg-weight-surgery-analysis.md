@@ -11,7 +11,11 @@ hypothesis: |
 parents:
 - "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
 - "[[2026-05-z2iwzd-e5-per-axis-faithfulness-gripper-blind]]"
-links: []
+links:
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: contradicts
+- to: "[[2026-05-z2iwzd-e5-per-axis-faithfulness-gripper-blind]]"
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

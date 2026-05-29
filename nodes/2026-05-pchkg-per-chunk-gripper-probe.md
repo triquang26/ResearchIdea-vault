@@ -11,7 +11,11 @@ hypothesis: |
 parents:
 - "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
 - "[[2026-05-tj5nrh-e3-long-horizon-rollout-drift]]"
-links: []
+links:
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: extends
+- to: "[[2026-05-tj5nrh-e3-long-horizon-rollout-drift]]"
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

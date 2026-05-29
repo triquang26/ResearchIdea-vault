@@ -10,7 +10,11 @@ hypothesis: |
   discriminative signal that V5 lacked. V5a should match V2 NullSpace rank_acc=1.0.
 parents:
 - "[[2026-05-v5grp-gripper-cmd-projector]]"
-links: []
+links:
+- to: "[[2026-05-v5grp-gripper-cmd-projector]]"
+  relation: extends
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: contradicts
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

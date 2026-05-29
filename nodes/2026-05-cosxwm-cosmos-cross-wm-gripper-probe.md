@@ -13,6 +13,10 @@ links:
   relation: extends
 - to: '[[2026-05-9xxb8p-g4b-null-cos-baseline]]'
   relation: replicates
+- to: '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
+  relation: contradicts
+- to: '[[2026-05-pubroad-publish-roadmap]]'
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

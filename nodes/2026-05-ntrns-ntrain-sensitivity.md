@@ -10,7 +10,9 @@ hypothesis: |
   requiring minimal labelled data.
 parents:
 - "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
-links: []
+links:
+- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

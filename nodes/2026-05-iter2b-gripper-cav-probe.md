@@ -19,6 +19,8 @@ links:
   relation: extends
 - to: '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
   relation: extends
+- to: '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
+  relation: contradicts
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null

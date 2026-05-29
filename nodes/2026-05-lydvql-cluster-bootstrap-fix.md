@@ -18,8 +18,12 @@ parents:
 links:
 - to: '[[2026-05-tg6ht9-g2-sigma-bands-multi-traj]]'
   relation: extends
+- to: '[[2026-05-tg6ht9-g2-sigma-bands-multi-traj]]'
+  relation: replicates
 - to: '[[2026-05-vk81dx-g3-horizon-bands-multi-traj]]'
   relation: extends
+- to: '[[2026-05-vk81dx-g3-horizon-bands-multi-traj]]'
+  relation: replicates
 - to: '[[2026-05-hol0of-g4-per-axis-bands-multi-traj]]'
   relation: extends
 - to: '[[2026-05-2v7zwm-audit-3agent-findings]]'
