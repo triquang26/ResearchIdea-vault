@@ -6,7 +6,13 @@ status: completed
 hypothesis: 'Cosmos-Predict2-2B exhibits the same gripper-blindness as Ctrl-World, confirming that structural insensitivity to the gripper action channel is systematic across WM architectures (SVD UNet vs DiT), not an artefact of a single model family.'
 parents:
 - '[[2026-05-fzo2ww-phase-e-paper-reproduction]]'
-links: []
+links:
+- to: '[[2026-05-lz3plx-novelty-roadmap-top-conference]]'
+  relation: extends
+- to: '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
+  relation: extends
+- to: '[[2026-05-9xxb8p-g4b-null-cos-baseline]]'
+  relation: replicates
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null
@@ -36,6 +42,11 @@ metrics:
   cosmos_val_dg_alignment_val99: -0.9484
   cross_wm_finding: blind
   structural_finding: incoherent_dg_in_cosmos_vs_stable_in_ctrlworld
+  architecture_independent_blindness: true
+  recovery_structure_differs: true
+  v2_transfer_zero_shot: failed
+  v2_transfer_analysis_file: results/v2_transfer_analysis.json
+  paper_upgrade: single_wm_to_cross_wm_comparative_study
 ---
 
 # cosxwm — cosmos-cross-wm-gripper-probe
@@ -119,6 +130,18 @@ Both Ctrl-World (SVD UNet) and Cosmos-Predict2-2B (DiT) produce cos(demo, grippe
 - Primary claim (Section 4): gripper-blindness confirmed in both architectures — cos > 0.998, architecture-independent. Strengthens core audit finding.
 - Secondary finding (new Section 6 / ablation): structural divergence (stable vs incoherent null-direction) distinguishes how SVD UNet and DiT discard gripper information. DiT dispersal is a novel finding. Both ARCHITECTURES are blind; only the internal structure of blindness differs.
 - CoRL main track: Cross-WM confirmation upgrades paper from single-model audit to architecture-comparative study. ICLR-worthy second-WM evidence obtained.
+
+## Zero-Shot Transfer Analysis (2026-05-29)
+
+Zero-shot transfer of Ctrl-World's d_g direction (1280-dim) to Cosmos (2048-dim) fails for all 3 alignment methods tested (see `results/v2_transfer_analysis.json`). Cosmos native d_g norm (~373) vs Ctrl-World d_g norm (~0.74) shows fundamentally different scale. Cross-WM GDA requires fitting d_g within the target WM's feature space — architecture-specific estimation is mandatory. This is consistent with the incoherent d_g finding (pairwise cos range -0.022 to +0.959 within Cosmos).
+
+**Finding**: "architecture-independent blindness but recovery-structure differs" — both WMs are blind (cos >0.998), but only Ctrl-World has a universal d_g direction that enables efficient zero-shot correction. Cosmos requires per-trajectory d_g estimation or extreme alpha (50) to achieve rank_acc=1.0.
+
+## Cross-Links Added (2026-05-29)
+
+- extends [[2026-05-lz3plx-novelty-roadmap-top-conference]]: Cosmos probe realizes the "other frozen WMs" stretch goal; upgrades empirical_wm_count from 1 to 2
+- extends [[2026-05-iter2a-gripper-nullspace-amplifier]]: uses same GDA V2 protocol; structural comparison shows where GDA universality breaks down
+- replicates [[2026-05-9xxb8p-g4b-null-cos-baseline]]: Cosmos cos_before=0.99997 replicates the null-baseline gripper-blindness finding for a second architecture
 
 ## Next Directions
 - [ ] Add Section 6 cross-WM comparison table to paper/main.tex

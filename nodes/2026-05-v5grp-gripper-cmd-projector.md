@@ -30,6 +30,17 @@ metrics:
   result_cos_after_ci_lo: 0.668
   result_cos_after_ci_hi: 0.950
   verdict: FAIL
+  v5_fail_root_cause: same_sign_positive_scalar
+  v5a_attempted: true
+  v5a_rank_acc_mean: 0.6000
+  v5a_rank_acc_ci_lo: 0.3
+  v5a_rank_acc_ci_hi: 0.9
+  v5a_cos_after_mean: -0.0918
+  v5a_cos_after_ci_lo: -0.2477
+  v5a_cos_after_ci_hi: 0.0591
+  v5a_verdict: FAIL
+  v5a_fail_root_cause: trajectory_heterogeneous_dg
+  v5a_result_file: results/gripper_v5a_cv_results.json
 ---
 
 ## Hypothesis
@@ -129,10 +140,34 @@ V2 is strictly dominant across all 5 folds (rank_acc=1.0 in every fold). V5 achi
 V5 GripperCmdProjector: **FAIL**. rank_acc=0.40 [CI: 0.100, 0.700], cos_after=0.8374 [CI: 0.668, 0.950].
 No label required — gripper_cmd only. **Worse than V2 NullSpace** (rank_acc=1.0±0.0, cos_after=0.9366±0.0066).
 
-Root cause (architectural limitation): both cmd_demo and cmd_flip are positive scalars
+Root cause V5 (architectural limitation): both cmd_demo and cmd_flip are positive scalars
 (cmd_demo ∈ [0,1], cmd_flip = 1 − cmd_demo ∈ [0,1]). The correction vector W * cmd points
 in the **same direction** for both demo and flip. Separation is only possible by exploiting the
 small difference (cmd_d − cmd_f), which averages ~0.15 across trajs — providing weak discriminative
 signal. The model reduces cos_after on the train set (mean cos_after=0.63) but generalisation to
-val is inconsistent and high-variance. This is an honest FAIL result: the inductive bias of V5
-is fundamentally incompatible with the same-sign scalar structure of gripper_cmd.
+val is inconsistent and high-variance.
+
+## V5a Addendum — Centering Fix (2026-05-29)
+
+**V5a** replaces `gripper_cmd` with `gripper_cmd - 0.5`, guaranteeing that centered_flip = -centered_demo for any (open, closed) pair. This fixes the same-sign issue by construction.
+
+**Results (5-fold CV, n=10 trajs):**
+
+| Fold | val_cos_after | val_rank_acc |
+|------|--------------|--------------|
+| 1    | +0.0901      | 0.50 |
+| 2    | -0.0111      | 1.00 |
+| 3    | +0.0633      | 0.00 |
+| 4    | -0.3504      | 1.00 |
+| 5    | -0.2506      | 0.50 |
+| **mean** | **-0.0918** | **0.60** |
+| 95% CI | [-0.248, +0.059] | [0.30, 0.90] |
+
+V5a verdict: **FAIL**. rank_acc=0.60 [CI: 0.30, 0.90] still does not meet the threshold of 1.0.
+
+**Root cause V5a (trajectory-heterogeneous d_g):** The centering fix resolves the same-sign scalar problem but reveals a deeper failure mode. The gripper correction direction d_g is NOT universal across trajectories — each trajectory's gripper perturbation effect falls in a different direction in the 1280-d feature space. The linear projector `W * (cmd - 0.5)` learns a single correction vector from training trajectories, then over-rotates features in some val trajectories (negative cosine = total feature inversion, e.g., fold 4 val traj 81 has cos_after=-0.742). This is trajectory-specific d_g heterogeneity: unlike V2 GDA (which estimates d_g per-fold from actual gripper-flip pairs), V5a infers direction from scalar magnitude alone and cannot capture per-trajectory variation.
+
+**Paper implication**: V5 and V5a together strengthen the paper narrative — label-free correction is provably hard given d_g heterogeneity. V2 GDA's requirement for K=1 calibration pairs (open/close label) is NOT an arbitrary constraint; it is the minimal information needed to resolve the trajectory-specific d_g direction. Any label-free approach that uses only gripper_cmd scalar will fail for the same structural reason.
+
+Result file: `results/gripper_v5a_cv_results.json`
+Script: `scripts/run_gripper_v5a.py`

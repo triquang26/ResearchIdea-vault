@@ -12,6 +12,15 @@ hypothesis: |
   alpha, cos(demo, gripper_flip) should drop below 0.95 while rank accuracy
   (demo features ranking closer to demo centroid than flip features) exceeds
   0.70.
+  NOTE (2026-05-29 audit): The original root cause stated above ("suppressed
+  by DROID training") was mechanistically vague. Weight inspection of
+  action_encoder.action_encode.0.weight shows column norms
+  [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20] — CV=1.89%, gripper
+  column NOT suppressed at the input layer. Blindness arises from the
+  learned internal MLP representation (3-layer: 7→1024→1024→1024), not from
+  input gating. The d_g direction EXISTS in the 1280-d feature space and is
+  recoverable; the suppression is in the mid-block representation, not the
+  action encoder input weights. All experimental results are unaffected.
 parents:
 - '[[2026-05-9xxb8p-g4b-null-cos-baseline]]'
 links:
@@ -73,6 +82,14 @@ metrics:
   partial_robustness_half_interp_rank_acc: 1.0
   partial_robustness_all_rank_acc_1: true
   partial_robustness_note: rank_acc=1.0 for all partial perturbation types at alpha=10; GDA fully robust
+  cosmos_comparison_cos_before: 0.99997
+  cosmos_comparison_min_alpha_rank1: 50.0
+  cosmos_dg_coherent: false
+  ctrlworld_dg_coherent: true
+  gda_universality_caveat: Ctrl-World d_g is stable across trajectories; Cosmos d_g is trajectory-specific (pairwise cos range -0.022 to +0.959); GDA requires alpha=500x higher for Cosmos and does not zero-shot transfer
+  weight_audit_input_col_norms: '[16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20]'
+  weight_audit_cv_pct: 1.89
+  weight_audit_gripper_col_suppressed: false
 ---
 
 # iter2a — gripper-nullspace-amplifier
@@ -211,8 +228,31 @@ Gaussian noise, interpolated half-flip). This strengthens the gripper-blindness 
 the WM cannot discriminate even small gripper-channel perturbations before GDA, but d_g
 captures the direction accurately enough to resolve all cases at alpha=10.
 
+## Cosmos Comparison and GDA Universality Caveat (2026-05-29)
+
+Cross-WM probe (cosxwm) shows GDA data-efficiency and generalization are specific to models with stable universal d_g:
+
+| WM | cos_before | min_alpha for rank_acc=1.0 | d_g coherent? |
+|---|---|---|---|
+| Ctrl-World (SVD UNet) | 0.998 | 0.1 | YES — stable cross-traj |
+| Cosmos-Predict2-2B (DiT) | 0.99997 | 50.0 | NO — trajectory-specific |
+
+Cosmos val d_g alignment to train mean: -0.584 and -0.948 (both NEGATIVE). GDA requires alpha=500x higher for Cosmos because the train-mean d_g is the wrong direction for val trajectories. This does NOT invalidate GDA for Ctrl-World — it simply shows GDA's data efficiency depends on a stable universal d_g direction.
+
+**Implication for paper**: GDA is presented as the Ctrl-World-specific fix. Cosmos is the second WM in the cross-WM audit (blindness confirmed); the structural difference (stable vs incoherent d_g) is reported as a secondary finding in Section 6.
+
+## Root Cause Addendum (2026-05-29)
+
+Weight inspection of `action_encoder.action_encode.0.weight` (the 7→1024 input projection):
+- Column norms: [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20]
+- Gripper column norm (index 6): 16.20, mean: 16.47, CV=1.89%
+- **The input column for the gripper is NOT suppressed** — all 7 input channels have essentially equal weight norms.
+
+The actual mechanism: the 3-layer MLP (Linear(7,1024) → SiLU → Linear(1024,1024) → SiLU → Linear(1024,1024)) learns an internal representation where gripper perturbations produce near-zero feature displacement in the 1280-d mid-block space. This is a distributional collapse in the internal representation space, not input gating. GDA recovers d_g from this representation directly — the method is valid regardless of the mechanism.
+
 ## Next directions
 - Paper Figure 3: alpha sweep curve (cos_after vs alpha, rank_acc vs alpha)
 - n_train sensitivity Figure: flat rank_acc=1.0 line across n_train ∈ {1,2,4,8}
 - Motivates CAV approach (iter2b) for a more principled d_g estimate
 - See iter2b for comparison on same evaluation protocol
+- Cross-WM: [[2026-05-cosxwm-cosmos-cross-wm-gripper-probe]] for Cosmos structural comparison

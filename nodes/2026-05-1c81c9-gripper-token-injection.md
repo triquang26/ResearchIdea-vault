@@ -13,6 +13,14 @@ hypothesis: |
   learned-suppression bottleneck without touching the WM weights. After
   injection, cos(demo, gripper_flip) should drop from 0.9984 toward or
   below the xyz reference upper CI of 0.9111.
+  ROOT CAUSE ADDENDUM (2026-05-29): Weight inspection of
+  action_encoder.action_encode.0.weight shows column norms
+  [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20], CV=1.89%.
+  The gripper column (index 6, norm=16.20) is NOT suppressed toward zero
+  — all 7 input channels have equal weight norms. The actual cause of
+  blindness is learned internal representation collapse in the 3-layer MLP,
+  not input weight gating. The experimental results (PASS via concat pivot)
+  are unaffected; only the stated mechanistic hypothesis is incorrect.
 parents:
 - '[[2026-05-ed645b-package-wmadapter-scaffold]]'
 - '[[2026-05-9xxb8p-g4b-null-cos-baseline]]'
@@ -71,6 +79,8 @@ projection) is driven toward zero during DROID SVD-diffusion training because
 arm translation dominates the reconstruction loss. A second cross-attention
 token — a dedicated `Linear(1, 1024)` taking only `action[..., 6:7]` —
 bypasses this learned suppression without touching any frozen WM weight.
+
+**Root cause addendum (2026-05-29)**: Weight inspection disproves the input-suppression hypothesis. Column norms of `action_encoder.action_encode.0.weight` are [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20] with CV=1.89% — no suppression at the input layer. The gripper-blindness originates from the learned internal representation of the 3-layer MLP (Linear(7,1024) → SiLU → Linear(1024,1024) → SiLU → Linear(1024,1024)), not from input weight gating. All results from the concat_decomposed_infonce pivot remain valid — this is an oracle upper bound regardless of the mechanism. Note also: the initial cross-attention injection FAILED because the frozen UNet blocked the injection (delta ~2e-6), so the experiment pivoted to concat+InfoNCE on pre-extracted features.
 
 ## Parents
 - [[2026-05-ed645b-package-wmadapter-scaffold]]

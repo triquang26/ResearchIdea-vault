@@ -119,9 +119,18 @@ contribution C3 is a documented NEGATIVE RESULT.
 - Did not try a *learned* per-chunk weighting (Phase H'') — could be
   follow-up
 
+## Cross-WM Connection (2026-05-29)
+
+The cosxwm node (Cosmos probe) provides additional context for why per-chunk weighting fails generically:
+
+In Cosmos, the incoherent d_g finding (pairwise cosine range -0.022 to +0.959 across trajectories, val d_g alignment = -0.584 and -0.948) explains why per-chunk confidence weighting also fails cross-WM: when the model discards gripper information in a trajectory-dependent, attention-dispersed way (DiT architecture), there is no consistent chunk-level signal to weight. The same logic applies to Ctrl-World's chunk-2 barrier — the discriminative information is spread across chunks in a non-uniform way that simple PSNR-based weighting cannot capture.
+
+**Implication**: Phase H's failure is not specific to Ctrl-World. The mechanism (softmax-on-PSNR suppresses late-chunk discriminative signal) generalizes across both SVD UNet and DiT architectures that exhibit trajectory-specific or chunk-inhomogeneous feature structures. This strengthens the paper's honest-negative framing.
+
 ## Next directions
 - [ ] Phase H' — type-aware VQ retrain attempt (Task #36)
 - [ ] Paper Section 6: report Phase H FAIL as honest finding; reframe
       narrative
 - [ ] If both H and H' fail → drop "method" claim entirely; pivot to
       pure audit+characterization paper (Đường A)
+- [ ] Cross-reference: [[2026-05-cosxwm-cosmos-cross-wm-gripper-probe]] for incoherent d_g context

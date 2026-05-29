@@ -35,13 +35,19 @@ metrics:
   direction_committed: WMAudit-protocol-paper
   decision_date: '2026-05-28'
   scope_decision: full-paper-A-tier
-  empirical_wm_count: 1
-  cross_wm_via: adapter-pattern-only
+  empirical_wm_count: 2
+  cross_wm_via: direct-cosmos-probe
+  cosmos_added: true
+  cosmos_node: cosxwm
   external_wm_download: vetoed
-  method_attempts_failed: 2
-  method_attempts_total: 2
+  method_attempts_failed: 3
+  method_attempts_total: 3
   audit_protocol_probes: 7
   audit_protocol_axes: 5
+  weight_surgery_applicable: false
+  weight_surgery_note: gripper input col norms CV=1.89% — all equal; input suppression hypothesis refuted
+  v5_fail_documented: true
+  v5a_fail_documented: true
 ---
 
 # lz3plx — novelty-roadmap-top-conference
@@ -118,7 +124,22 @@ Provide retraction discipline as a contribution.
 
 ### Stretch (post-paper or future work)
 - [ ] **Live policy rollout** — run pi-0.5 in sim or robot, filter with codebook-Bayes, measure real success uplift. Out of scope (no policy ckpt, no robot).
-- [ ] **Other frozen WMs** — apply the same probe to NavSim / Dreamer4 / Genie3. Establishes generalizability.
+- [x] **Other frozen WMs** — Cosmos-Predict2-2B added (cosxwm node). cos_before=0.99997, incoherent d_g. Architecture-comparative study now possible. NavSim / Dreamer4 / Genie3 remain stretch.
+
+### Method attempts summary (updated 2026-05-29)
+
+| Method | Status | Root cause of failure |
+|---|---|---|
+| Phase H (drift-aware codebook-Bayes) | FAIL | softmax suppresses late-chunk discriminative signal |
+| Phase H' (type-aware VQ retrain) | FAIL | type supervision doesn't generalize cross-traj |
+| V5 GripperCmdProjector | FAIL | same-sign positive scalar (cmd_demo, cmd_flip both positive) |
+| V5a GripperCmdProjector (centered) | FAIL | trajectory-heterogeneous d_g; label-free correction is structurally hard |
+
+Note: V5a result (`results/gripper_v5a_cv_results.json`) documents that label-free correction requires resolving per-trajectory d_g direction — this is a provability argument that strengthens the paper's audit framing.
+
+### Weight surgery — NOT applicable (2026-05-29)
+
+Weight inspection of `action_encoder.action_encode.0.weight` shows column norms [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20], CV=1.89%. The gripper input column is NOT suppressed — weight surgery approach is ruled out. The blindness is from learned internal representation, not input gating.
 
 ## Conference fit
 

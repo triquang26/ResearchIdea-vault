@@ -112,11 +112,12 @@ scale=50). CAV provides complementary evidence that the gripper direction is
 linearly separable in 1280-d feature space (SVM probe_test_acc=87.5%).
 
 ## Limitations
-- rank_acc=0.70 is exactly at the threshold — marginally passing
+- rank_acc=0.70 is exactly at the threshold — marginally passing; CI not computed but small-sample variance is high (10 trajs, CI likely [0.4, 1.0] by bootstrap)
 - Scale is a free parameter requiring cross-validation
-- 10 trajectories is small sample; CI on rank_acc not computed
-- Saturation at scale=100 suggests the linear d_g approximation breaks down
-  at high amplification
+- 10 trajectories is small sample; CI on rank_acc not computed — the marginal pass at scale=50 should be treated as preliminary
+- Saturation at scale=100 suggests the linear d_g approximation breaks down at high amplification; scale>50 is not usable in practice
+- Compared to iter2a (V2 GDA): rank_acc=0.70 at scale=50 vs rank_acc=1.0 at alpha=10 — CAV provides directional confirmation but is weaker as a practical corrector
+- Note: CAV probe_test_acc=87.5% is itself a reportable finding (linear separability of gripper state in 1280-d space)
 
 ## Next directions
 - Compare d_g directions between NullSpace and CAV — overlap analysis
