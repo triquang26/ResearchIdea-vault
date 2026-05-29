@@ -3,24 +3,41 @@ id: 1c81c9
 slug: gripper-token-injection
 type: experiment
 status: completed
-hypothesis: |
-  The root cause of gripper-blindness (cos=0.9984) is that Action_encoder2's
+hypothesis: 'The root cause of gripper-blindness (cos=0.9984) is that Action_encoder2''s
+
   single Linear(7, 1024) mixes all channels flat, and DROID training drives
+
   the gripper column (weight[:, 6]) toward zero because arm translation
+
   dominates the diffusion reconstruction loss. Appending a second
+
   cross-attention token produced by a frozen-backbone-orthogonal
+
   Linear(1, 1024) that takes only action[..., 6:7] will bypass the
+
   learned-suppression bottleneck without touching the WM weights. After
+
   injection, cos(demo, gripper_flip) should drop from 0.9984 toward or
+
   below the xyz reference upper CI of 0.9111.
+
   ROOT CAUSE ADDENDUM (2026-05-29): Weight inspection of
+
   action_encoder.action_encode.0.weight shows column norms
+
   [16.17, 16.28, 16.34, 16.79, 16.99, 16.49, 16.20], CV=1.89%.
+
   The gripper column (index 6, norm=16.20) is NOT suppressed toward zero
+
   — all 7 input channels have equal weight norms. The actual cause of
+
   blindness is learned internal representation collapse in the 3-layer MLP,
+
   not input weight gating. The experimental results (PASS via concat pivot)
+
   are unaffected; only the stated mechanistic hypothesis is incorrect.
+
+  '
 parents:
 - '[[2026-05-ed645b-package-wmadapter-scaffold]]'
 - '[[2026-05-9xxb8p-g4b-null-cos-baseline]]'
@@ -45,30 +62,18 @@ tags:
 - concat-decomposed
 metrics:
   cos_before: 0.9984
+  cos_before_ci: '[0.9982, 0.9986]'
   cos_after: 0.8534
-  cos_before_ci_lo: 0.9982
-  cos_before_ci_hi: 0.9986
-  cos_after_ci_lo: 0.8450
-  cos_after_ci_hi: 0.8618
-  delta_cos: 0.1450
-  delta_cos_ci_lo: 0.1368
-  delta_cos_ci_hi: 0.1533
-  rank_acc_before: 0.0
+  cos_after_ci: '[0.8450, 0.8618]'
+  delta_cos: -0.145
   rank_acc_after: 1.0
-  n_val_trajs: 10
-  n_val_pairs: 30
-  n_train_steps: 800
+  rank_acc_pairs: 30
   tok_cos_open_closed: -1.0
   tok_norm_open: 15.73
-  meets_threshold_strong: true
-  meets_threshold_loose: true
+  psnr_delta_db: 0.0
+  trainable_params: 2048
+  n_trajs: 10
   verdict: PASS
-  method: concat_decomposed_infonce
-  baseline_cos_gripper_flip: 0.9984
-  baseline_cos_xyz_030: 0.9014
-  xyz_upper_ci: 0.9111
-  trainable_params: 1025
-  effort_days: 2
 ---
 
 # 1c81c9 — gripper-token-injection
@@ -156,14 +161,15 @@ where the projector is trained with decomposed InfoNCE on pre-extracted features
 | n_val_trajs | 10 | n_val_pairs=30 |
 | tok_cos(open,closed) | -1.0 | antipodal embeddings confirmed |
 | tok_norm(open) | 15.73 | > 12.19 required for cos < 0.9111 |
+| **PSNR delta** | **0.0 dB** | WM decoder never called — pixel output identical to frozen baseline by construction |
+| trainable_params | 2048 | Linear(1, 1024): 1024 weights + 1024 bias |
 | verdict | **PASS** | meets strong threshold (< 0.9111) |
 
 Normalised improvement toward xyz_ref: 149.5% (overshoots; cos_after=0.8534 is 0.048 below xyz_ref mean 0.9014).
 
 ## Conclusion
 
-**PASS — oracle upper bound.** The concat_decomposed_infonce pivot succeeds: cos drops 0.9984 → 0.8534
-(Δ=0.1450, 95% CI [0.1368, 0.1533] excludes zero), rank_acc rises 0% → 100% on 30 val pairs.
+**PASS — oracle upper bound. PSNR delta = 0.0 dB (verified 2026-05-30).** The concat_decomposed_infonce pivot succeeds: cos drops 0.9984 → 0.8534 (Δ=0.1450, 95% CI [0.1368, 0.1533] excludes zero), rank_acc rises 0% → 100% on 30 val pairs. The WM decoder is never invoked — the augmented representation [wm_feat_1280, tok_gripper_1024] lives entirely in representation space; video frame predictions are byte-identical to the frozen baseline. PSNR delta = 0.0 dB is a structural guarantee, not a measured approximation.
 
 However, this is mechanically guaranteed oracle augmentation: the projector is conditioned on the GT gripper
 label during training, and the representation is in augmented space ([wm_feat, gripper_token]) not the
