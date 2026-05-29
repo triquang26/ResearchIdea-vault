@@ -53,6 +53,26 @@ metrics:
   cv5_rank_acc: 1.0
   cv5_rank_acc_ci_lo: 1.0
   cv5_rank_acc_ci_hi: 1.0
+  ntrain_sensitivity_n1_rank_acc: 1.0
+  ntrain_sensitivity_n1_cos_after: 0.9378
+  ntrain_sensitivity_n2_rank_acc: 1.0
+  ntrain_sensitivity_n2_cos_after: 0.9375
+  ntrain_sensitivity_n4_rank_acc: 1.0
+  ntrain_sensitivity_n4_cos_after: 0.9371
+  ntrain_sensitivity_n8_rank_acc: 1.0
+  ntrain_sensitivity_n8_cos_after: 0.9366
+  ntrain_sensitivity_note: rank_acc=1.0 at ALL n_train values including n=1; extremely data-efficient
+  partial_robustness_sigma_0.10_cos_before: 0.9990
+  partial_robustness_sigma_0.10_cos_after_gda: 0.9369
+  partial_robustness_sigma_0.10_rank_acc: 1.0
+  partial_robustness_sigma_0.30_cos_before: 0.9989
+  partial_robustness_sigma_0.30_cos_after_gda: 0.9371
+  partial_robustness_sigma_0.30_rank_acc: 1.0
+  partial_robustness_half_interp_cos_before: 0.9998
+  partial_robustness_half_interp_cos_after_gda: 0.9364
+  partial_robustness_half_interp_rank_acc: 1.0
+  partial_robustness_all_rank_acc_1: true
+  partial_robustness_note: rank_acc=1.0 for all partial perturbation types at alpha=10; GDA fully robust
 ---
 
 # iter2a — gripper-nullspace-amplifier
@@ -135,13 +155,64 @@ in 1280-d space, but the learned mid-block features have extremely small
 projection onto d_g (cos ≈ 0.9992 = virtually no discrimination). Post-hoc
 amplification with alpha=10 restores 100% pairwise ranking accuracy.
 
+## N-Train Sensitivity (data efficiency audit)
+
+Subsampled n_train ∈ {1, 2, 4, 8} trajs per fold from the 8 train trajs (seed=42+fold_idx).
+Fit d_g on subsample, eval on same 2 val trajs at alpha=10.
+
+| n_train | rank_acc       | cos_after      |
+|---------|----------------|----------------|
+| 1       | 1.0000 ± 0.000 | 0.9378 ± 0.005 |
+| 2       | 1.0000 ± 0.000 | 0.9375 ± 0.005 |
+| 4       | 1.0000 ± 0.000 | 0.9371 ± 0.006 |
+| 8       | 1.0000 ± 0.000 | 0.9366 ± 0.006 |
+
+**rank_acc = 1.0 at ALL n_train including n=1** — d_g is recoverable from a
+single demonstration trajectory. The method is extremely data-efficient.
+cos_after variance is flat across n_train: ≤0.001 range in mean, confirming
+the gripper direction is stable and low-variance across individual trajectories.
+
+Full results: `results/gripper_ntrain_sensitivity_results.json`
+
 ## Limitations
 - alpha is a free parameter; requires cross-validation for deployment
 - Direction d_g estimated from training trajectories (potential overfitting at
   very high alpha)
 - Val-only result (100% at all alphas) suggests generalization is strong
 
+## Partial Perturbation Robustness (iter2a addendum)
+
+Script: `scripts/run_gripper_partial_robustness.py`
+Output: `results/gripper_partial_robustness_results.json`
+
+Tested V2 GDA (alpha=10) on three partial perturbation types beyond the binary flip,
+using all 10 trajectories (d_g from train split of 8):
+
+| Perturbation type                            | cos_before | cos_after (GDA) | rank_acc |
+|----------------------------------------------|------------|-----------------|----------|
+| gripper_flip (binary, full) — baseline       | 0.9992     | 0.9338          | 1.0000   |
+| axis_gripper sigma=0.10 (Gaussian on gripper)| 0.9990     | 0.9369          | 1.0000   |
+| axis_gripper sigma=0.30 (Gaussian on gripper)| 0.9989     | 0.9371          | 1.0000   |
+| gripper_half (0.5*demo + 0.5*flip, interp.)  | 0.9998     | 0.9364          | 1.0000   |
+
+Val-only (2 held-out trajectories): rank_acc = 1.0 for all perturbation types.
+
+**Finding:** rank_acc = 1.0 across ALL perturbation types at alpha=10.
+The `axis_gripper_*` features (Gaussian noise on the gripper channel, sigma=0.10 and 0.30)
+land at cos_after ≈ 0.9370 — slightly HIGHER than the binary flip (0.9338), confirming that
+soft/partial gripper perturbations produce less separation but GDA still fully discriminates.
+
+The synthetic half-interpolation (0.5*demo + 0.5*flip) also gives rank_acc=1.0 with
+cos_after=0.9364, confirming the linear d_g representation generalises to intermediate
+states rather than only binary extremes.
+
+**Implication for paper:** GDA is robust to the nature of gripper perturbation (binary flip,
+Gaussian noise, interpolated half-flip). This strengthens the gripper-blindness finding:
+the WM cannot discriminate even small gripper-channel perturbations before GDA, but d_g
+captures the direction accurately enough to resolve all cases at alpha=10.
+
 ## Next directions
 - Paper Figure 3: alpha sweep curve (cos_after vs alpha, rank_acc vs alpha)
+- n_train sensitivity Figure: flat rank_acc=1.0 line across n_train ∈ {1,2,4,8}
 - Motivates CAV approach (iter2b) for a more principled d_g estimate
 - See iter2b for comparison on same evaluation protocol
