@@ -83,5 +83,16 @@ by reweighting or rescaling inputs; it requires either a model-derived sensitivi
 ([[2026-05-jacob-... ]], training-free) or re-injecting a gripper gradient via a tiny
 fine-tune that fixes the locus identified in [[2026-05-j3lyr-per-layer-gripper-probe]].
 
+## Refinement (post-hoc, honest)
+The literal phrasing "∂(features)/∂(gripper) ≈ 0 (dead gradient)" above is **refined by
+[[2026-05-64t68p-jacobian-gripper-sensitivity]]**: the gradient is NOT zero — the encoder
+MLP responds to gripper at 0.35× the xyz gradient and mid_block features at 0.47× the xyz
+sensitivity. The correct mechanism is **under-representation + a saturating/compressive
+encoder response** (FD sensitivity falls 0.63→0.46→0.25 as eps grows), so a full sign-flip
+yields only a bounded feature displacement (cos≈0.998) while the latent sensitivity is real.
+The objective-misalignment thesis (the *why*) stands; "dead gradient" (a *how*) is replaced by
+"saturation". This is confirmed constructively by [[2026-05-btwgsb-lora-action-encoder-resensitize]]:
+a 41K-param LoRA un-saturates the latent capacity, collapsing mid_block cos 0.998 → −0.34.
+
 ## Next directions
 - [ ] <Claude Code có thể fill khi /exp-plan>
