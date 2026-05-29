@@ -99,5 +99,21 @@ direction also separates them. Therefore rank_acc=1.0 is NOT independent evidenc
 not rank_acc, for this method. Open items: scale beyond n=10, ablate LoRA rank, and confirm
 the pixel-reconstruction trade-off is negligible.
 
+## Reproducibility (honest, 2 independent re-runs for the viz)
+The LoRA init RNG is NOT seeded, so the trained re-injection direction varies run-to-run.
+The **effect direction is robust** but the magnitude is run-dependent:
+- run A (original validated): mean mid_block cos_after = **−0.336**
+- run B: mean = **−0.136** (7/10 trajs negative; outliers 26,55,54)
+- run C (used for the video, `results/lora_viz/`): mean = **−0.368**, **9/10 trajs strongly
+  negative** (−0.38 to −0.65), only traj **54** stays positive (+0.999).
+`traj 54` is the CONSISTENT outlier across runs (resists the fix). The headline should
+therefore be stated as a range/median, e.g. "cos 0.998 → ≈−0.3 (9/10 trajs), traj-54 outlier",
+NOT the single lucky −0.336. TODO: seed the init + report mean±CI over k seeds for the paper.
+Visualization: `paper/page/demo/lora_gripper_fix.mp4` (PCA morph, run C). Saved features +
+LoRA weights in `results/lora_viz/` (`lora_state_dict.pt`, `manifest.json`),
+script `scripts/lora_action_encoder_savefeats.py`, viz `scripts/make_lora_separation_video.py`.
+
 ## Next directions
-- [ ] <Claude Code có thể fill khi /exp-plan>
+- [ ] seed LoRA init, report cos_after mean±CI over ≥5 seeds (kill the run-to-run variance)
+- [ ] investigate traj 54 — why does it resist re-sensitization in every run?
+- [ ] scale beyond n=10; ablate LoRA rank; pixel-reconstruction trade-off check
