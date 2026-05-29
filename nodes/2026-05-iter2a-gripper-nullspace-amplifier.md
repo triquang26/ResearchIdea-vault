@@ -28,6 +28,8 @@ links:
   relation: extends
 - to: '[[2026-05-1c81c9-gripper-token-injection]]'
   relation: extends
+- to: '[[2026-05-n30sc-scale-n30-proof]]'
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null
