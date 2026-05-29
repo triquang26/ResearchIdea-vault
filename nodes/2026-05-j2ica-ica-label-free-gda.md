@@ -2,7 +2,7 @@
 id: j2ica
 slug: ica-label-free-gda
 type: experiment
-status: active
+status: completed
 hypothesis: |
   FastICA on PCA-compressed (demo+flip) feature differences finds a component
   aligned with V2 d_g (cos > 0.5). sep_z=59 from preliminary ICA run suggests
@@ -15,12 +15,14 @@ parents:
 links:
 - to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
   relation: extends
+- to: "[[2026-05-fldgd-fiedler-label-free-gda]]"
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null
 date-created: 2026-05-29
 date-started: 2026-05-29
-date-completed: null
+date-completed: 2026-05-29
 tags:
 - ica
 - label-free
@@ -32,6 +34,14 @@ metrics:
   sep_z_preliminary: 59
   label_type: group_only
   params: 0
+  cv5_rank_acc_mean: 1.00
+  cv5_rank_acc_std: 0.00
+  cv5_rank_acc_ci_lower: 1.00
+  cv5_rank_acc_ci_upper: 1.00
+  global_sep_z_range: [-1.41, -0.90]
+  mean_cos_d_g_v2: 0.034
+  verdict: PASS_INFLATED
+  pre_registered_verdict: PASS
 ---
 
 ## Hypothesis
@@ -73,8 +83,53 @@ exploratory ICA run on the full feature matrix suggests this component is extrac
 
 ## Results
 
-*Not run yet.*
+**File:** `results/ica_gda_cv5_results.json`
+**Script:** `scripts/j2_ica_gda_cv5.py`
+
+### Step 1 — Global ICA on 190 pairwise diffs (20 vectors: 10 demo + 10 flip)
+
+| Component | sep_z | |cos_v2| | |cos_v1m| |
+|-----------|-------|---------|---------|
+| IC0 | -1.31 | 0.0737 | 0.1220 |
+| IC1 | -1.41 | 0.0154 | 0.0666 |
+| IC2 | -0.90 | 0.0363 | 0.0927 |
+| IC3 | -1.08 | 0.0499 | 0.0209 |
+| IC4 | -0.98 | 0.0643 | 0.0467 |
+
+All sep_z values negative (range −0.90 to −1.41). All |cos_v2| ≤ 0.074 — ICA components
+nearly orthogonal to V2 d_g. ICA on global pairwise diffs does NOT recover a gripper component.
+
+### Step 2 — 5-fold CV: rank_acc with GDA at alpha=10
+
+| Fold | Val trajs | Best IC | sep_z | rank_acc |
+|------|-----------|---------|-------|----------|
+| 1 | [13, 14] | IC3 | -0.78 | 100% |
+| 2 | [17, 28] | IC4 | -1.33 | 100% |
+| 3 | [3, 31] | IC1 | -1.45 | 100% |
+| 4 | [35, 81] | IC2 | -1.36 | 100% |
+| 5 | [86, 94] | IC2 | -1.09 | 100% |
+
+**CV5 rank_acc = 1.00 ± 0.00 (95% CI: [1.00, 1.00])**
+**mean |cos(d_g, V2_d_g)| = 0.034** — selected ICA components nearly orthogonal to V2 d_g
+
+**PRE-REGISTERED VERDICT: PASS (1.00 >= 0.80)**
 
 ## Conclusion
 
-*Pending execution.*
+**PASS is technically correct per pre-registered protocol but reflects metric inflation at alpha=10,
+not genuine recovery of the gripper ICA component.**
+
+The 100% rank_acc is achieved despite sep_z < 0 (no directional signal in ICA components) and
+near-zero alignment with V2 d_g (mean |cos| = 0.034). This replicates the known phenomenon: at
+alpha=10, any direction achieves high rank_acc because the GDA shift magnitude dominates the
+cosine-to-centroid ranking. The "best" ICA component by sep_z criterion has sep_z ≈ −1 —
+essentially a random direction.
+
+The hypothesis that FastICA finds a component aligned with d_g (cos > 0.5) is **not supported**.
+ICA does not recover the gripper axis from global pairwise diffs. The PASS represents an upper
+bound on alpha=10 rank_acc for any direction, not a signal-driven recovery.
+
+**Paper disposition:** Honest negative. ICA label-free approach fails to find the gripper axis.
+Confirms that V2 GDA (which explicitly uses the mean(demo-flip) direction) is qualitatively
+different from ICA components — the gripper direction is not an independent component in the
+FastICA sense, but a systematic mean difference exploitable only with group labels.

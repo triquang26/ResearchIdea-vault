@@ -17,6 +17,8 @@ links:
   relation: extends
 - to: "[[2026-05-v5agp-v5a-centered-cmd-projector]]"
   relation: extends
+- to: "[[2026-05-j2ica-ica-label-free-gda]]"
+  relation: extends
 github-repo: null
 github-branch: exp/fzo2ww-phase-e-paper-reproduction
 github-commit: null
