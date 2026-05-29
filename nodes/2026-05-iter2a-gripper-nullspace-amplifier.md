@@ -44,6 +44,15 @@ metrics:
   val_rank_acc_all_alphas: 1.0
   sign_fix_applied: true
   n_trajectories: 10
+  cv5_mean_cos_after: 0.9366
+  cv5_std_cos_after: 0.0058
+  cv5_ci_lo: 0.9295
+  cv5_ci_hi: 0.9437
+  cv5_ci_width: 0.0142
+  cv5_n_bootstrap: 5000
+  cv5_rank_acc: 1.0
+  cv5_rank_acc_ci_lo: 1.0
+  cv5_rank_acc_ci_hi: 1.0
 ---
 
 # iter2a — gripper-nullspace-amplifier
@@ -95,6 +104,20 @@ Results saved to `results/gripper_nullspace_v2_results.json`.
 - **alpha=10**: cos_after=0.9338, rank_acc=100% ✅
 - **alpha=5**: cos_after=0.9813, rank_acc=100% (cos > 0.95, partial)
 - **alpha=50**: cos_after=0.1151, rank_acc=100% ✅ (extreme)
+
+### 5-fold CV at alpha=10 (GDA V2 — bootstrap n=5000)
+
+| Metric           | Value                      |
+|------------------|----------------------------|
+| mean cos_after   | 0.9366 ± 0.0058            |
+| 95% CI cos_after | [0.9295, 0.9437]           |
+| CI width         | 0.0142                     |
+| mean rank_acc    | 1.0000 (10/10)             |
+| 95% CI rank_acc  | [1.0000, 1.0000]           |
+| n_bootstrap      | 5000 (tightened from 2000) |
+
+Previous CI (n=2000): [0.9293, 0.9436], width=0.0143.
+New CI (n=5000): [0.9295, 0.9437], width=0.0142. Negligible tightening confirms CI is already stable with n=10 pooled observations.
 
 ## Conclusion
 
