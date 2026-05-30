@@ -2,19 +2,22 @@
 id: ec1u8c
 slug: cpc-temporal-gripper-direction
 type: experiment
-status: active
-hypothesis: |
-  CPC-style temporal gripper direction: label-free OLS on consecutive chunk pairs
-parents: ["[[2026-05-fzo2ww-phase-e-paper-reproduction]]"]
+status: completed
+hypothesis: 'CPC-style temporal gripper direction: label-free OLS on consecutive chunk pairs
+
+  '
+parents:
+- '[[2026-05-fzo2ww-phase-e-paper-reproduction]]'
 links: []
 github-repo: null
 github-branch: exp/ec1u8c-cpc-temporal-gripper-direction
 github-commit: null
 date-created: 2026-05-29
 date-started: 2026-05-29
-date-completed: null
+date-completed: 2026-05-30
 tags: []
-metrics: {}
+metrics:
+  verdict: SUPERSEDED — direction abandoned in favor of LinearDirectionProbe (mxaxis) which is leak-free
 ---
 
 # ec1u8c — cpc-temporal-gripper-direction
