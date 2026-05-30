@@ -2,26 +2,38 @@
 id: gactiv
 slug: gripper-active-only
 type: experiment
-status: active
-hypothesis: |
-  The gripper-blindness claim must be measured ONLY on trajectories where the
+status: completed
+hypothesis: 'The gripper-blindness claim must be measured ONLY on trajectories where the
+
   gripper command actually moves in the rollout window. In droid_subset_100 the
+
   gripper channel is in [0, 0.56] and ~73% of trajs have gripper≈0 in-window, so
+
   sign-flipping it is a near-no-op (cos=0.999 trivially). On the ~10 ACTIVE-
+
   gripper trajs (pert_mag>0.5), a genuine flip — up to a full 0.99→−0.99 reversal
+
   (grasp↔release) — should still leave WM features ~identical if the WM is truly
+
   gripper-blind.
-parents: ["[[2026-05-mxaxis-multiaxis-honest-audit]]"]
+
+  '
+parents:
+- '[[2026-05-mxaxis-multiaxis-honest-audit]]'
 links:
-  - "refines [[2026-05-iter2a-gripper-nullspace-amplifier]]"
-  - "refines [[2026-05-n30sc-scale-n30-proof]]"
+- refines [[2026-05-iter2a-gripper-nullspace-amplifier]]
+- refines [[2026-05-n30sc-scale-n30-proof]]
 github-repo: null
 github-branch: exp/ec1u8c-cpc-temporal-gripper-direction
 github-commit: null
 date-created: 2026-05-29
 date-started: 2026-05-29
-date-completed: null
-tags: [gripper, confound, scoping, blindness]
+date-completed: 2026-05-30
+tags:
+- gripper
+- confound
+- scoping
+- blindness
 metrics:
   n_active_trajs_total: 9
   excluded_traj54: window-mismatch (grasp outside 4-chunk window)
