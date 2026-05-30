@@ -2,28 +2,33 @@
 id: plprb
 slug: per-layer-gripper-probe
 type: experiment
-status: idea
-hypothesis: |
-  Gripper information dies at a specific UNet layer, not uniformly across all layers.
-  A per-layer linear probe trained to predict open/close gripper state from each layer's
+status: completed
+hypothesis: 'Gripper information dies at a specific UNet layer, not uniformly across all layers.
+
+  A per-layer linear probe trained to predict open/close gripper state from each layer''s
+
   feature map will reveal a sharp accuracy drop at a particular encoder depth, identifying
+
   the mechanistic bottleneck where gripper conditioning is lost.
+
+  '
 parents:
-- "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+- '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
 links:
-- to: "[[2026-05-iter2a-gripper-nullspace-amplifier]]"
+- to: '[[2026-05-iter2a-gripper-nullspace-amplifier]]'
   relation: extends
 github-repo: null
 github-branch: null
 github-commit: null
 date-created: 2026-05-29
 date-started: null
-date-completed: null
+date-completed: 2026-05-30
 tags:
 - per-layer
 - gripper-probe
 - unet-interpretability
-metrics: {}
+metrics:
+  verdict: SUPERSEDED — per-layer probe done via j3lyr (action_encode identified as locus)
 ---
 
 ## Hypothesis
