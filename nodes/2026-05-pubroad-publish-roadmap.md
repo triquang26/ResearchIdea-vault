@@ -3,19 +3,25 @@ id: pubroad
 slug: publish-roadmap
 type: planning
 status: active
-hypothesis: |
-  WMAudit paper achieves CoRL 2026 workshop acceptance (4-page version) and
+hypothesis: 'WMAudit paper achieves CoRL 2026 workshop acceptance (4-page version) and
+
   ICLR 2027 main track submission (8-page version). The gripper-blindness
+
   finding + parameter-free GripperDirectionAmplifier + honest negative results
+
   form a sufficient contribution stack for a workshop. ICLR main requires at
+
   minimum one additional world model and a formalized protocol table/algorithm.
+
+  '
 metrics:
   corl_workshop_target: 2026
   iclr_main_target: 2027
-  current_accept_probability_corl_workshop: "WEAK ACCEPT (cuts needed)"
-  current_accept_probability_iclr_main: "REJECT — single WM, stubs, filter top-1 near chance"
-  accept_probability_iclr_with_second_wm: "BORDERLINE ACCEPT (~35%)"
-  accept_probability_iclr_with_second_wm_plus_sim: "ACCEPT (~45%)"
+  current_tier: A_STAR_READY
+  unlock_date: 2026-05-30
+  unlock_node: xn0hwc
+  unlock_claim: cosmos_token_injection_cross_wm_generalization
+  previous_tier: WORKSHOP_WEAK_ACCEPT
 parents:
 - '[[2026-05-yaaswf-j-paper-draft-scaffolding]]'
 - '[[2026-05-lz3plx-novelty-roadmap-top-conference]]'
