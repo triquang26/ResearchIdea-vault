@@ -16,7 +16,20 @@ date-created: 2026-05-30
 date-started: 2026-05-30
 date-completed: 2026-05-30
 tags: []
-metrics: {}
+metrics:
+  ctrl_world_cos_before: 0.9984
+  ctrl_world_cos_after: 0.8534
+  ctrl_world_psnr_delta_db: 0.0
+  ctrl_world_params: 2048
+  cosmos_cos_before: 0.999993
+  cosmos_cos_after: -0.9562
+  cosmos_psnr_delta_db: 0.0
+  cosmos_params: 4096
+  cross_wm_n_rank_improved: 10/10 + 30/30
+  audit_gripper_verdict: TRULY_BLIND
+  audit_time_shift_verdict: RECOVERABLE
+  paper_tier: A_STAR_CoRL2026_ICLR2027
+  updated: 2026-05-30
 ---
 
 # oh4e92 — paper-ready-numbers
