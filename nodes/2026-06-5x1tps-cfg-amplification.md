@@ -81,6 +81,33 @@ routes directly to signed REAL-TARGET supervision: replace the magnitude-blind c
 mean-difference direction) with an L2 target = the real openness-matched GT latent for the commanded gripper
 state (exemplar-anchor, [[2026-06-p8p3u3-exemplar-anchor]]). CFG then amplifies a now-directional signal for free.
 
+## Follow-up: sign diagnostic + multi-seed box sweep (gripper_cfg_eval.py)
+To resolve WHY following is sign-unstable, measured the SIGNED projection of the model's own output
+gripper difference `proj = <pred_close-pred_open|ROI, d|ROI>/||d|ROI||` (proj>0 = openness-correct),
+3 seeds, two NO-pixel-loss configs:
+- **frozen+enc** (frozen UNet + btwgsb action_encode LoRA only, no slice): proj 86=+0.19±0.23, 21=−0.17±0.26,
+  13=+1.4±1.3 — **sign-CHAOTIC** (huge per-seed variance) → the frozen model's gripper conditioning is
+  scrambled; pure CFG on frozen amplifies noise.
+- **gjcujd** (output-slice): proj 86=+0.97±0.26, 21=+0.52±0.25, 13=**−1.07**±0.24 — the slice gives a STRONG,
+  STABLE per-init sign, but it is **per-init correct (86,21) or INVERTED (13)**.
+
+Multi-seed box sweep (gjcujd, follow_flip_corr_box, w∈{1,8,16}): box_overall −0.44 / +0.19 / +0.04;
+sign_consistency 1/3 → 2/3 → 2/3; **PSNR FLAT (17.90/17.82/17.91, Δ≤0.08); sharpR ~1.0-1.4 (no blur)**.
+Per-init box is WILD (86 +0.81 / 21 −0.72 / 13 +0.04 at w=16) AND box (flip-trajectory temporal corr) DISAGREES
+with the constant-cmd sep per traj (86 box+0.81/sep−3.9; 21 box−0.72/sep+6.2) — i.e. the high-w response is
+**NON-MONOTONE**: the model tracks gripper TRANSITIONS (temporal) but not ABSOLUTE open vs close, and amplifying
+extrapolates this unstably. Script auto-verdict = BRANCH 3 (conditioning scrambled at output, CFG amplifies noise).
+
+## Updated conclusion
+Two robust facts: **(1) quality is FREE** (PSNR flat to w=16, sharp) — the PSNR↔following Pareto is dead on the
+cost axis; **(2) the obstacle is the model's SCRAMBLED, NON-MONOTONE gripper conditioning at the output** —
+there is no clean sign-correct signal to amplify (frozen+enc chaotic; slice stable-but-per-init-signed). CFG
+amplifies whatever sign exists, including inversions. So pure inference-time amplification does NOT yield clean
+controllable following. The remaining NO-pixel-loss lever is a feature-contrastive SIGN/MONOTONICITY fix
+(rank the openness readout across g, or align the output difference with the model's sign-correct mid_block).
+This converges with the project thesis: the FEATURE-space fix (xn0hwc, cos −0.956, PSNR 0) is robust precisely
+because it never relies on the scrambled output path.
+
 ## Next directions
-- [ ] Exemplar-anchor retrain (p8p3u3), then layer CFG amplification on top at eval (free following boost).
-- [ ] Note the OOD-null caveat: gripper-neutral null is off-distribution; contrastive true-vs-flip null avoids it.
+- [ ] Feature-contrastive monotonicity supervision (no pixel loss): rank rendered openness vs commanded g.
+- [ ] OR consolidate: quality-free + the scrambled-conditioning characterization is a complete paper result.
