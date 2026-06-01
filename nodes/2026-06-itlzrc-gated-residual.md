@@ -33,7 +33,9 @@ metrics:
   combo_box: -0.73
   combo_psnr_best: -1.18
   follow_flip_rate: 0.0
-  verdict: NEGATIVE_irreducible_output_tradeoff_following_vs_psnr
+  B2_demo_traj86_sep: 3.53
+  B2_demo_traj21_sep: -0.72
+  verdict: NEGATIVE_aggregate_irreducible_tradeoff_BUT_per_init_following_at_lower_psnr_cost
 ---
 
 # itlzrc — gated-residual
@@ -108,6 +110,15 @@ single-step latent anchors cannot control that rollout (u31z7y barrier); (2) pre
 re-pins re-suppression and kills the flip divergence, because pf and pt share weights. gjcujd's transient
 single-init following (traj86 box +0.68, demo sep +0.89) stands as the existence proof that the blindness is
 breakable, but NOT stably, universally, or quality-preservingly under the frozen-WM constraint.
+
+**Per-init caveat (the constant-command demo reveals more than the aggregate flip metric).** The strict per-frame
+`follow_flip_corr_box` is noisy and dominated by non-following trajs (rate 0/3). The cleaner constant-command demo
+(`demo_following.py`: roll out gripper=OPEN-all vs CLOSE-all, project the ROI onto the GT openness template) shows
+the B2 adapter DOES follow on traj86 — `sep(closedness_CLOSE−OPEN) = +3.53` (wrist) — at only **−0.77 dB PSNR**,
+the best PSNR↔following point of the whole line (gjcujd's traj86 was +0.89 at −1.5 dB and crashed). traj21 stays
+blind (`sep = −0.72`), confirming the following is **per-init, not universal** (same split as pau6or). So the
+honest statement is: per-init pixel-level command-following is achievable at a modest, stable PSNR cost (B2,
+−0.77 dB), but UNIVERSAL following is not, and the aggregate metric stays at baseline.
 
 This EXTENDS pau6or and closes the pixel-level output-unfreezing line, and it RE-ANCHORS the paper on the existing
 A* result: the **feature-space** fix (cross-WM token injection, `xn0hwc`, cos −0.956, PSNR 0 dB) works precisely
