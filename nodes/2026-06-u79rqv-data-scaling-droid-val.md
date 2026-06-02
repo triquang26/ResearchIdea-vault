@@ -73,16 +73,42 @@ set) — a large, real following gain from data. So the per-init sign-failure wa
 **generalization failure from ~9-traj starvation**, NOT purely architectural.
 
 **BUT PSNR COLLAPSED −10.66 dB** (recon blew up 0.27->1.8): at output-lr 1e-4 the stronger gradient
-from 30 trajs over-drives the unfrozen output slice -> instability. This is a TUNABLE optimization
-problem (lr too high for the larger gradient), not the architectural wall. Follow-up `dscale_b2`
-(output-lr 1e-5 + B2 preserve-anchor for PSNR) is RUNNING to test following + quality together.
+from 30 trajs over-drives the unfrozen output slice -> instability (tunable, not architectural).
+
+**lr tradeoff (data + B2 preserve-anchor, the PSNR-protected variant `dscale_b2`):**
+
+| output-lr | box (held-out) | rate | PSNR Δ | recon |
+|---|---|---|---|---|
+| 1e-4 (no anchor) | −0.16 (s200) | 3/10 | **−10.66 crash** | blows up 1.8 |
+| 1e-5 + B2 anchor | −0.54 → −0.50 (s200→400, plateau) | 1-2/10 | **+0.08 / −0.08 preserved** | stable 0.08-0.21 |
+| 3e-5 + B2 anchor | (running) | — | — | — |
+
+So with data: lr 1e-5 gives MODEST but STABLE following (box −0.71→−0.50, +0.21 over baseline) at
+**preserved PSNR (Δ±0.08)** — the FIRST following-with-preserved-quality of the whole project (the
+9-traj set never did this). But low-lr plateaus ~−0.50 (too conservative). Intermediate lr 3e-5 testing.
+
+**Demo caveat (box vs sep disagree — the deeper gap):** the dscale_b2 adapter on held-out traj 10033
+(box +0.55) renders constant-cmd sep = cam0 −0.73 / cam1 +0.12 / cam2 +7.08 — per-cam INCONSISTENT.
+The held-out `follow_flip_corr_box` (flip-TRAJECTORY temporal corr) improves, but the constant-command
+ABSOLUTE-state sep does NOT consistently. ⇒ the model follows gripper TRANSITIONS (temporal dynamics)
+better with data, but ABSOLUTE open/close state rendering is still not clean — the box/sep split seen
+all session. Real control needs absolute state.
 
 ## Plots
-<!-- results/dscale_gjcujd/run_full.log; dscale_b2 (PSNR-protected) running -->
+<!-- results/dscale_demo/10033_cam{0,1,2}_dscale_b2.mp4 (PSNR-preserved, per-cam inconsistent) -->
 
 ## Conclusion
-<RUNNING — provisional: data fixes the FOLLOWING (data-starvation confirmed on that axis); PSNR
-needs lower lr / anchor. dscale_b2 tests the clean version.>
+**PARTIAL POSITIVE — the user's data hypothesis is CONFIRMED on the following axis.** Scaling active-
+gripper data ~5x (9->30 trajs) lifts held-out following (box −0.71->−0.16 at lr 1e-4; −0.50 stable at
+lr 1e-5+anchor) and, with the B2 anchor, gives the project's FIRST following-with-PRESERVED-PSNR. So
+the per-init "wall" was substantially DATA-STARVATION of the FIX (not purely the frozen UNet). BUT (1)
+a lr/optimization tradeoff remains (1e-4 strong-but-crashes, 1e-5 stable-but-modest -> tune 3e-5 / more
+data), and (2) the box-vs-sep / transition-vs-absolute-state gap persists -> following the gripper
+DYNAMICS improves with data, absolute-state control does not yet. This REOPENS the project thesis: the
+"gripper-blindness" headline was partly an artifact of the ~9-active-traj audit subset; with real DROID
+data the WM CAN be pushed toward gripper-following at preserved quality.
+
+## Conclusion-status
 
 ## Next directions
 - [ ] dscale_b2 (lr 1e-5 + preserve-anchor): following + PSNR together on large data.
